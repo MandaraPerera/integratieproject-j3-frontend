@@ -3,7 +3,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {system} from "@/theme/theme.ts";
 import {Home} from "@/components/Home";
 import {GeneralLayout, NotFoundPage} from "@/components/Util";
-import {ColorModeProvider} from "@/components/ui/color-mode.tsx";
+import {ColorModeProvider} from "@/components/ui";
 import {SignIn} from "@/components/Authentication";
 
 export function App() {

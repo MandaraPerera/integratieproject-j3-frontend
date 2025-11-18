@@ -31,6 +31,9 @@ export const system = createSystem(defaultConfig, {
                 },
                 gameCardBorder: {
                     value: {base: "#000000", _dark: "#181818"}
+                },
+                primary: {
+                    value: {base: "#daa184", _dark: "#181818"}
                 }
             }
         }

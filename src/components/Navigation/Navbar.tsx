@@ -8,7 +8,7 @@ export function Navbar() {
 
     return (
         <Center w="full" bg="headerBg" color="headerText" borderBottom="5px solid" borderColor="headerBorder"
-                position="fixed" zIndex="sticky" py={4}>
+                position="fixed" zIndex="sticky" py={4} shadow="sm">
             <HStack w="90%" maxW="800px" gap={0}>
                 <IconButton variant="plain" color="headerText" size="lg">
                     <TbMenu3 style={{width: iconSize, height: "auto"}}/>

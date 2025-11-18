@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import type {Game} from "@/model";
 import {SimpleGrid} from "@chakra-ui/react";
-import {GameCard} from "@/components/Home/GameCard.tsx";
+import {GameCard} from "@/components/Home";
 
 const gamesPlaceholder: Game[] = [
     {id: "1", name: "Tic Tac Toe", description: "Description", image: "https://via.placeholder.com/150"},
