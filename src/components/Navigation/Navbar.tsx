@@ -1,10 +1,13 @@
 import {Center, Heading, HStack, IconButton, Spacer, useBreakpointValue} from "@chakra-ui/react";
 import {TbMenu3, TbUserCircle} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
+import {useContext} from "react";
+import {AuthContext} from "@/context";
 
 export function Navbar() {
     const iconSize = useBreakpointValue({base: "20px", sm: "25px", md: "30px"})
     const navigate = useNavigate()
+    const {login} = useContext(AuthContext)
 
     return (
         <Center w="full" bg="headerBg" color="headerText" borderBottom="5px solid" borderColor="headerBorder"
@@ -19,7 +22,7 @@ export function Navbar() {
                     Game Platform
                 </Heading>
                 <Spacer/>
-                <IconButton variant="plain" size="lg" onClick={() => navigate("/login")}>
+                <IconButton variant="plain" size="lg" onClick={() => login()}>
                     <TbUserCircle style={{width: iconSize, height: "auto"}}/>
                 </IconButton>
             </HStack>
