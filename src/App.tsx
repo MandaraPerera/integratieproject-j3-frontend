@@ -5,6 +5,7 @@ import {Home} from "@/components/Home";
 import {GeneralLayout, NotFoundPage} from "@/components/Util";
 import {ColorModeProvider} from "@/components/ui";
 import {SignIn} from "@/components/Authentication";
+import { CallbackPage } from "./components/Util/CallbackPage";
 
 export function App() {
     return (
@@ -16,6 +17,7 @@ export function App() {
                             <Route path="/" element={<Home/>}/>
                             <Route path="/login" element={<SignIn/>}/>
                             <Route path="*" element={<NotFoundPage/>}/>
+                            <Route path="/callback" element={<CallbackPage />} />
                         </Routes>
                     </GeneralLayout>
                 </BrowserRouter>
