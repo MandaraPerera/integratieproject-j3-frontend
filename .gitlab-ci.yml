@@ -19,6 +19,7 @@ stages:
   - test
   - build
   - package
+  - security
 
 .default_job_template: &default_job_template
   before_script:
@@ -70,6 +71,7 @@ docker-package-job:
     - when: never
 
 container_scanning:
+  stage: security
   needs:
     - job: docker-package-job
       artifacts: false
