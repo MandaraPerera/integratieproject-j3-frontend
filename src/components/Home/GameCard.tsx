@@ -1,5 +1,5 @@
-import type {Game} from "@/model";
 import {AspectRatio, Box, Heading, Text, VStack} from "@chakra-ui/react";
+import type {Game} from "@/model";
 
 interface GameCardProps {
     game: Game

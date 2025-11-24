@@ -1,11 +1,11 @@
 import {ChakraProvider} from "@chakra-ui/react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {system} from "@/theme/theme.ts";
-import {Home} from "@/components/Home";
-import {GeneralLayout, NotFoundPage} from "@/components/Util";
-import {ColorModeProvider} from "@/components/ui";
 import {SignIn} from "@/components/Authentication";
+import {Home} from "@/components/Home";
+import {ColorModeProvider} from "@/components/ui";
+import {GeneralLayout, NotFoundPage} from "@/components/Util";
 import {AuthContextProvider} from "@/context";
+import {system} from "@/theme/theme.ts";
 
 export function App() {
     return (

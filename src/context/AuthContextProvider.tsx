@@ -1,9 +1,9 @@
-import {type ReactNode, useEffect, useState} from "react";
 import Keycloak from "keycloak-js";
-import {AuthContext} from "./AuthContext";
-import type {User} from "@/model";
+import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
+import type {User} from "@/model";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "@/services";
+import {AuthContext} from "./AuthContext";
 
 interface AuthContextProviderProps {
     children: ReactNode;
@@ -22,32 +22,57 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
     const [isInitialised, setIsInitialised] = useState(false)
 
     useEffect(() => {
-        keycloak.init({onLoad: 'check-sso'}).then()
-    }, [])
+        function updateUserFromToken() {
+            if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
 
-    keycloak.onReady = () => {
-        setIsInitialised(true)
-    }
+            const name = keycloak.idTokenParsed.given_name
+            const realmRoles = keycloak.tokenParsed.realm_access?.roles ?? []
 
-    keycloak.onAuthSuccess = () => {
-        addAccessTokenToAuthHeader(keycloak.token)
-        updateUserFromToken()
-    }
+            setUser({name, roles: realmRoles})
+        }
 
-    keycloak.onAuthLogout = () => {
-        removeAccessTokenFromAuthHeader()
-    }
+        keycloak.onReady = () => {
+            setIsInitialised(true)
+        }
 
-    keycloak.onAuthError = () => {
-        removeAccessTokenFromAuthHeader()
-    }
-
-    keycloak.onTokenExpired = () => {
-        keycloak.updateToken(-1).then(function () {
+        keycloak.onAuthSuccess = () => {
             addAccessTokenToAuthHeader(keycloak.token)
             updateUserFromToken()
+        }
+
+        keycloak.onAuthLogout = () => {
+            removeAccessTokenFromAuthHeader()
+            setUser(undefined)
+        }
+
+        keycloak.onAuthError = () => {
+            removeAccessTokenFromAuthHeader()
+            setUser(undefined)
+        }
+
+        keycloak.onTokenExpired = () => {
+            keycloak.updateToken(-1).then(() => {
+                addAccessTokenToAuthHeader(keycloak.token)
+                updateUserFromToken()
+            }).catch(() => {
+                removeAccessTokenFromAuthHeader()
+                setUser(undefined)
+            })
+        }
+
+        keycloak.init({onLoad: 'check-sso'}).catch(() => {
+            removeAccessTokenFromAuthHeader()
+            setIsInitialised(true)
         })
-    }
+
+        return () => {
+            keycloak.onReady = undefined
+            keycloak.onAuthSuccess = undefined
+            keycloak.onAuthLogout = undefined
+            keycloak.onAuthError = undefined
+            keycloak.onTokenExpired = undefined
+        }
+    }, []);
 
     function login() {
         keycloak.login().then()
@@ -56,19 +81,6 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
     function isAuthenticated() {
         if (keycloak.token) return !isExpired(keycloak.token)
         else return false
-    }
-
-    function updateUserFromToken() {
-        if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
-
-        const name = keycloak.idTokenParsed.given_name
-        const realmRoles =
-            keycloak.tokenParsed.realm_access?.roles ?? []
-
-        setUser({
-            name,
-            roles: realmRoles,
-        })
     }
 
     return (

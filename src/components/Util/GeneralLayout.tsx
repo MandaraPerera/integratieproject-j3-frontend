@@ -1,5 +1,5 @@
-import type {ReactNode} from "react";
 import {Container} from "@chakra-ui/react";
+import type {ReactNode} from "react";
 import {Navbar} from "@/components/Navigation";
 
 interface GeneralLayoutProps {

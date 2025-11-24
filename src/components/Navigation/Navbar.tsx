@@ -1,7 +1,7 @@
 import {Center, Heading, HStack, IconButton, Spacer, useBreakpointValue} from "@chakra-ui/react";
+import {useContext} from "react";
 import {TbMenu3, TbUserCircle} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
-import {useContext} from "react";
 import {AuthContext} from "@/context";
 
 export function Navbar() {

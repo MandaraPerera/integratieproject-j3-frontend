@@ -1,8 +1,8 @@
-import {useForm} from "react-hook-form";
 import {Box, Button, Field, Fieldset, Heading, Input, Text, VStack} from "@chakra-ui/react";
-import {PasswordInput} from "@/components/ui";
 import {useState} from "react";
+import {useForm} from "react-hook-form";
 import {useNavigate} from "react-router-dom";
+import {PasswordInput} from "@/components/ui";
 
 interface FormValues {
     email: string
@@ -22,8 +22,8 @@ export function SignIn() {
 
         try {
             navigate("/");
-        } catch (err: any) {
-            setErrorMsg(err.message);
+        } catch (err) {
+            setErrorMsg((err as Error).message);
         } finally {
             setIsLoading(false);
         }
