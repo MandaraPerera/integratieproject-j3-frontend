@@ -1,6 +1,7 @@
 export type Game = {
-    id: string,
+    uuid: string,
     name: string,
     description: string,
-    image: string
+    image: string,
+    url: string
 }

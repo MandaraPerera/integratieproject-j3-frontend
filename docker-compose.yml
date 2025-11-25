@@ -17,21 +17,6 @@ services:
     networks:
       - platform-network
 
-  keycloak:
-    image: keycloak-idp:latest
-    container_name: keycloak
-    command:
-      - start
-      - --http-port=8080
-      - --import-realm
-    env_file: ".env"
-    expose:
-      - "8080"
-    ports:
-      - "8080:8080"
-    networks:
-      - platform-network
-
   proxy:
     image: nginx:stable-alpine
     container_name: platform-proxy
@@ -42,7 +27,6 @@ services:
     depends_on:
       - frontend
       - backend
-      - keycloak
     networks:
       - platform-network
 

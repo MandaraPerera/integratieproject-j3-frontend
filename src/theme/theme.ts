@@ -10,6 +10,12 @@ export const system = createSystem(defaultConfig, {
                 body: {
                     value: "Alan Sans, sans-serif"
                 }
+            },
+            colors: {
+                primary: {
+                    500: {value: "hsl(295, 25%, 48%)"},
+                    600: {value: "hsl(295, 25%, 43%)"}
+                }
             }
         },
         semanticTokens: {
@@ -26,11 +32,14 @@ export const system = createSystem(defaultConfig, {
                 headerBorder: {
                     value: {base: "#daa184", _dark: "#181818"}
                 },
+                gameCardText: {
+                    value: {base: "#ffffff", _dark: "#181818"}
+                },
                 gameCardBg: {
-                    value: {base: "colors.orange.50", _dark: "#181818"}
+                    value: {base: "colors.primary.500", _dark: "#181818"}
                 },
                 gameCardBorder: {
-                    value: {base: "#000000", _dark: "#181818"}
+                    value: {base: "colors.primary.600", _dark: "#181818"}
                 },
                 primary: {
                     value: {base: "#daa184", _dark: "#181818"}
