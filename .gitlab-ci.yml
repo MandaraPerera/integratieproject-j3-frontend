@@ -58,7 +58,7 @@ docker-package-job:
     - echo "Logging in to GitLab Container Registry..."
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
 
-    - echo "Building image for commit $CI_COMMIT_SHA..."
+    - echo "Building frontend image for tag $CI_COMMIT_TAG..."
     - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" .
 
     - echo "Pushing tag and latest..."
