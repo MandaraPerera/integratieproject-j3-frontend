@@ -21,28 +21,25 @@ export const system = createSystem(defaultConfig, {
         semanticTokens: {
             colors: {
                 bg: {
-                    value: {base: "#fef2e1", _dark: "#1b1c1d"}
+                    value: "hsl(35, 94%, 94%)"
                 },
                 headerBg: {
-                    value: {base: "#ffffff", _dark: "#181818"}
+                    value: "hsl(0, 0%, 100%)"
                 },
                 headerText: {
-                    value: {base: "#313140", _dark: "#181818"}
+                    value: "hsl(240, 13%, 22%)"
                 },
                 headerBorder: {
-                    value: {base: "#daa184", _dark: "#181818"}
+                    value: "hsl(20, 54%, 69%)"
                 },
                 gameCardText: {
-                    value: {base: "#ffffff", _dark: "#181818"}
+                    value: "hsl(0, 0%, 100%)"
                 },
                 gameCardBg: {
-                    value: {base: "colors.primary.500", _dark: "#181818"}
+                    value: "colors.primary.500"
                 },
                 gameCardBorder: {
-                    value: {base: "colors.primary.600", _dark: "#181818"}
-                },
-                primary: {
-                    value: {base: "#daa184", _dark: "#181818"}
+                    value: "colors.primary.600"
                 }
             }
         }

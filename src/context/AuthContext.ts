@@ -6,6 +6,7 @@ export interface IAuthContext {
     isAuthenticated: () => boolean
     user: User | undefined
     login: () => void
+    logout: () => void
 }
 
 export const AuthContext = createContext<IAuthContext>({
@@ -13,5 +14,7 @@ export const AuthContext = createContext<IAuthContext>({
     isAuthenticated: () => false,
     user: undefined,
     login: () => {
+    },
+    logout: () => {
     },
 });

@@ -5,6 +5,12 @@
 
 ---
 
+## Issue
+
+- closes ...
+
+---
+
 ## 1. Scope & context
 
 - [ ] De MR beschrijving is duidelijk en verwijst naar de juiste issue(s) (`Closes #...`).
