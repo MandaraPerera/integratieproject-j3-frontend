@@ -1,7 +1,7 @@
 import {ChakraProvider} from "@chakra-ui/react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {SignIn} from "@/components/Authentication";
 import {Home} from "@/components/Home";
+import {Profile} from "@/components/Profile";
 import {ColorModeProvider} from "@/components/ui";
 import {GeneralLayout, NotFoundPage} from "@/components/Util";
 import {AuthContextProvider} from "@/context";
@@ -16,7 +16,7 @@ export function App() {
                         <GeneralLayout>
                             <Routes>
                                 <Route path="/" element={<Home/>}/>
-                                <Route path="/login" element={<SignIn/>}/>
+                                <Route path="/profile" element={<Profile/>}/>
                                 <Route path="*" element={<NotFoundPage/>}/>
                             </Routes>
                         </GeneralLayout>
