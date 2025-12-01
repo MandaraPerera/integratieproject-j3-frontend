@@ -1,4 +1,9 @@
 export type User = {
-    name: string,
+    id: string
+    name: string
+    username: string
+    givenName: string
+    familyName: string
+    email: string
     roles: string[]
 }

@@ -26,10 +26,17 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
         function updateUserFromToken() {
             if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
 
-            const name = keycloak.idTokenParsed.given_name
-            const realmRoles = keycloak.tokenParsed.realm_access?.roles ?? []
+            console.log(keycloak)
 
-            setUser({name, roles: realmRoles})
+            setUser({
+                id: keycloak.idTokenParsed.sub ?? "",
+                name: keycloak.idTokenParsed.name,
+                username: keycloak.idTokenParsed.preferred_username,
+                givenName: keycloak.idTokenParsed.given_name,
+                familyName: keycloak.idTokenParsed.family_name,
+                email: keycloak.idTokenParsed.email,
+                roles: keycloak.tokenParsed.realm_access?.roles ?? []
+            })
         }
 
         keycloak.onReady = () => {
