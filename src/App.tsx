@@ -1,10 +1,9 @@
 import {ChakraProvider} from "@chakra-ui/react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {Home} from "@/components/Home";
-import {Profile} from "@/components/Profile";
 import {ColorModeProvider} from "@/components/ui";
-import {GeneralLayout, NotFoundPage} from "@/components/Util";
+import {GeneralLayout} from "@/components/Util";
 import {AuthContextProvider} from "@/context";
+import {Game, Home, NotFound, Profile} from "@/pages";
 import {system} from "@/theme/theme.ts";
 
 export function App() {
@@ -16,8 +15,9 @@ export function App() {
                         <GeneralLayout>
                             <Routes>
                                 <Route path="/" element={<Home/>}/>
+                                <Route path="/game/1" element={<Game/>}/>
                                 <Route path="/profile" element={<Profile/>}/>
-                                <Route path="*" element={<NotFoundPage/>}/>
+                                <Route path="*" element={<NotFound/>}/>
                             </Routes>
                         </GeneralLayout>
                     </BrowserRouter>
