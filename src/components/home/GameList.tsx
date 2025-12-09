@@ -1,6 +1,6 @@
 import {SimpleGrid} from "@chakra-ui/react";
-import {GameCard, NoGamesState} from "@/components/Home";
-import {Error, Loading} from "@/components/Util";
+import {GameCard, NoGamesState} from "@/components/home";
+import {Error, Loading} from "@/components/util";
 import {useGames} from "@/hooks";
 
 export function GameList() {

@@ -1,22 +1,22 @@
 import {Button, HStack, VStack} from "@chakra-ui/react";
-import {useLocation, useNavigate} from "react-router-dom";
-import {ActiveLobbies, GameDetails} from "@/components/Game";
+import {useNavigate, useParams} from "react-router-dom";
+import {ActiveLobbies, GameDetails} from "@/components/game";
 import {toaster} from "@/components/ui";
-import {Error} from "@/components/Util";
-import {useLobbies} from "@/hooks";
-import type {Game} from "@/model";
+import {Error, Loading} from "@/components/util";
+import {useGames, useLobbies} from "@/hooks";
 
 export function Game() {
     const navigate = useNavigate()
-    const {state: game} = useLocation() as { state: Game | null }
-    const {addLobby} = useLobbies();
+    const {gameId} = useParams<{ gameId: string }>()
+    const {getGame: {data: game, isLoading, isError}} = useGames(gameId)
+    const {addLobby: {mutate: addLobby, isPending}} = useLobbies();
 
     const handleCreateLobby = async () => {
         if (!game) return
 
-        addLobby.mutate(game.id, {
+        addLobby(game.id, {
             onSuccess: (lobby) => {
-                navigate('/lobby', {state: lobby})
+                navigate('/lobby/' + lobby.id)
             },
             onError: () => {
                 toaster.create({
@@ -27,13 +27,14 @@ export function Game() {
         })
     }
 
-    if (!game) return <Error text="Error loading game data"/>
+    if (isLoading) return <Loading text="Loading game"/>
+    if (isError || !game) return <Error text="Failed to load game"/>
 
     return (
         <HStack w="100%" justify="center" gap={8}>
             <VStack justify="start" h="100%">
                 <ActiveLobbies gameId={game.id}/>
-                <Button size="xl" onClick={handleCreateLobby} loading={addLobby.isPending}>Create lobby</Button>
+                <Button size="xl" onClick={handleCreateLobby} loading={isPending}>Create lobby</Button>
             </VStack>
             <GameDetails game={game}/>
         </HStack>

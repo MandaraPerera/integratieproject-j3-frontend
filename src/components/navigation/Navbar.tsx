@@ -1,7 +1,7 @@
 import {Center, Heading, HStack, IconButton, Spacer, useBreakpointValue} from "@chakra-ui/react";
 import {TbMenu3} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
-import {ProfileIcon} from "@/components/Navigation/ProfileIcon.tsx";
+import {ProfileIcon} from "@/components/navigation/ProfileIcon.tsx";
 
 export function Navbar() {
     const iconSize = useBreakpointValue({base: "20px", sm: "25px", md: "30px"})

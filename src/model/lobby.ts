@@ -14,6 +14,7 @@ export type Lobby = {
 export type LobbyPlayer = {
     id: string
     playerId: string
+    username: string
     isHost: boolean
     joinedAt: Date
 }

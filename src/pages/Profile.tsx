@@ -1,6 +1,6 @@
 import {Center, DataList} from "@chakra-ui/react";
 import {useContext} from "react";
-import {Error} from "@/components/Util";
+import {Error} from "@/components/util";
 import {AuthContext} from "@/context";
 
 export function Profile() {
