@@ -14,7 +14,7 @@ export function GameList() {
 
     return (
         <SimpleGrid columns={2} w="90%" maxW="800px" gap={{base: 2, sm: 4}} mt={4}>
-            {games.map(game => <GameCard key={game.uuid} game={game}/>)}
+            {games.map(game => <GameCard game={game} key={game.id}/>)}
         </SimpleGrid>
     )
 }

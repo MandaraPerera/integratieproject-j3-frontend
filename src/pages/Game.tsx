@@ -1,39 +1,41 @@
-import {AspectRatio, Heading, VStack} from "@chakra-ui/react";
-import {useContext, useEffect, useRef} from "react";
-import {AuthContext} from "@/context";
-
-const gameUrl = import.meta.env.TICTACTOE_URL ?? "http://localhost:8082"
+import {Button, HStack, VStack} from "@chakra-ui/react";
+import {useLocation, useNavigate} from "react-router-dom";
+import {ActiveLobbies, GameDetails} from "@/components/Game";
+import {toaster} from "@/components/ui";
+import {Error} from "@/components/Util";
+import {useLobbies} from "@/hooks";
+import type {Game} from "@/model";
 
 export function Game() {
-    const {user, login} = useContext(AuthContext)
-    const iframeRef = useRef<HTMLIFrameElement | null>(null)
+    const navigate = useNavigate()
+    const {state: game} = useLocation() as { state: Game | null }
+    const {addLobby} = useLobbies();
 
-    useEffect(() => {
-        const iframe = iframeRef.current
-        if (!iframe || !user) return
+    const handleCreateLobby = async () => {
+        if (!game) return
 
-        const sendUsername = () => {
-            iframe.contentWindow?.postMessage({
-                type: "INIT_USER",
-                username: user.username,
-            }, gameUrl)
-        }
-
-        iframe.addEventListener("load", sendUsername)
-
-        return () => iframe.removeEventListener("load", sendUsername)
-    }, [user]);
-
-    if (!user) {
-        login()
+        addLobby.mutate(game.id, {
+            onSuccess: (lobby) => {
+                navigate('/lobby', {state: lobby})
+            },
+            onError: () => {
+                toaster.create({
+                    type: "error",
+                    title: "Failed to create a lobby"
+                })
+            }
+        })
     }
 
+    if (!game) return <Error text="Error loading game data"/>
+
     return (
-        <VStack w="100%" p={8} gap={8}>
-            <Heading fontSize="4xl">GAME</Heading>
-            <AspectRatio ratio={1} w="900px">
-                <iframe ref={iframeRef} src={gameUrl} width="100%" height="100%"/>
-            </AspectRatio>
-        </VStack>
+        <HStack w="100%" justify="center" gap={8}>
+            <VStack justify="start" h="100%">
+                <ActiveLobbies gameId={game.id}/>
+                <Button size="xl" onClick={handleCreateLobby} loading={addLobby.isPending}>Create lobby</Button>
+            </VStack>
+            <GameDetails game={game}/>
+        </HStack>
     )
 }

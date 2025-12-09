@@ -1,7 +1,10 @@
 export type Game = {
-    uuid: string,
+    id: string,
     name: string,
     description: string,
-    image: string,
-    url: string
+    minPlayers: number,
+    maxPlayers: number,
+    imageUrl: string,
+    url: string,
+    isActive: boolean
 }
