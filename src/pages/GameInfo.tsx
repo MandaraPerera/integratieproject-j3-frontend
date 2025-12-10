@@ -5,7 +5,7 @@ import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {useGames, useLobbies} from "@/hooks";
 
-export function Game() {
+export function GameInfo() {
     const navigate = useNavigate()
     const {gameId} = useParams<{ gameId: string }>()
     const {getGame: {data: game, isLoading, isError}} = useGames(gameId)
@@ -13,7 +13,6 @@ export function Game() {
 
     const handleCreateLobby = async () => {
         if (!game) return
-
         addLobby(game.id, {
             onSuccess: (lobby) => {
                 navigate('/lobby/' + lobby.id)

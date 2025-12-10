@@ -1,7 +1,5 @@
 import {AspectRatio, Box, Heading, Text, VStack} from "@chakra-ui/react";
-import {useContext} from "react";
 import {useNavigate} from "react-router-dom";
-import {AuthContext} from "@/context";
 import type {GamePreview} from "@/model";
 
 interface GameCardProps {
@@ -10,11 +8,9 @@ interface GameCardProps {
 
 export function GameCard({game}: GameCardProps) {
     const navigate = useNavigate()
-    const {user, login} = useContext(AuthContext)
 
     const navigateToLobby = () => {
-        if (!user) login()
-        navigate('/game/' + game.id)
+        navigate('/game-info/' + game.id)
     }
 
     return (

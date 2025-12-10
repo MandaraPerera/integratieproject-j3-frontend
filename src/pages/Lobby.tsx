@@ -1,10 +1,11 @@
 import {Button, Text, VStack} from "@chakra-ui/react";
-import {useContext} from "react";
+import {useCallback, useContext, useEffect} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {toaster} from "@/components/ui";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
 import {AuthContext} from "@/context";
 import {useLobbies} from "@/hooks";
+
 
 export function Lobby() {
     const navigate = useNavigate()
@@ -14,16 +15,25 @@ export function Lobby() {
     const {
         getLobby: {data: lobby, isLoading, isError, refetch},
         leaveLobby: {mutate: leaveLobby, isPending: isPendingLeave},
+        startSession: {mutate: startSession, isPending: isPendingStartSession},
         openMatchmaking: {mutate: openMatchmaking, isPending: isPendingOpenMM},
         closeMatchmaking: {mutate: closeMatchmaking, isPending: isPendingCloseMM}
     } = useLobbies(lobbyId)
 
-    const handleStartSession = async () => {
-
-    }
-
-    const handleLeave = () => {
+    useEffect(() => {
         if (!lobby) return
+        if (!user) return
+
+        if (lobby.status === "SESSION_IN_PROGRESS") {
+            const session = lobby.sessions[lobby.sessions.length - 1]
+            const gameUrl = `${session.gameUrl}/${user.id}`
+            navigate('/game-play', {state: gameUrl})
+        }
+    }, [lobby, navigate, user]);
+
+    const handleLeave = useCallback(() => {
+        if (!lobby) return
+
         leaveLobby(lobby.id, {
             onSuccess: () => {
                 navigate('/')
@@ -32,6 +42,19 @@ export function Lobby() {
                 toaster.create({
                     type: "error",
                     title: "Failed to leave lobby"
+                })
+            }
+        })
+    }, [leaveLobby, lobby, navigate]);
+
+    const handleStartSession = async () => {
+        if (!lobby) return
+
+        startSession(lobby.id, {
+            onError: () => {
+                toaster.create({
+                    type: "error",
+                    title: "Failed to start session"
                 })
             }
         })
@@ -80,7 +103,7 @@ export function Lobby() {
                 <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}>
                     {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
                 </Button>
-                <Button onClick={handleStartSession}>Start session</Button>
+                <Button onClick={handleStartSession} loading={isPendingStartSession}>Start session</Button>
                 <Button onClick={handleLeave} loading={isPendingLeave}>Leave</Button>
             </VStack>
         </ProtectedRoute>

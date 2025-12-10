@@ -4,7 +4,11 @@ import {defineConfig} from 'vite'
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-    plugins: [react(), tsconfigPaths()],
+    plugins: [react({
+        babel: {
+            plugins: [['babel-plugin-react-compiler', {compilationMode: 'infer'}]]
+        }
+    }), tsconfigPaths()],
     resolve: {
         alias: {
             "@": path.resolve(__dirname, "src")

@@ -6,7 +6,8 @@ import {
     updateCloseMatchmaking,
     updateJoinLobby,
     updateLeaveLobby,
-    updateOpenMatchmaking
+    updateOpenMatchmaking,
+    updateStartSession
 } from "@/services";
 
 export function useLobbies(lobbyId?: string) {
@@ -30,7 +31,7 @@ export function useLobbies(lobbyId?: string) {
         },
         refetchInterval: 1000 * 5,
         refetchIntervalInBackground: false
-    });
+    })
 
     const joinLobby = useMutation<Lobby, Error, string>({
         mutationFn: (lobbyId: string) => updateJoinLobby(lobbyId),
@@ -43,6 +44,15 @@ export function useLobbies(lobbyId?: string) {
 
     const leaveLobby = useMutation<Lobby, Error, string>({
         mutationFn: (lobbyId: string) => updateLeaveLobby(lobbyId),
+        onSuccess: async (lobbyId) => {
+            await queryClient.invalidateQueries({queryKey: ['lobbies']})
+            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        },
+        onError: (error) => console.error(error)
+    })
+
+    const startSession = useMutation<Lobby, Error, string>({
+        mutationFn: (lobbyId: string) => updateStartSession(lobbyId),
         onSuccess: async (lobbyId) => {
             await queryClient.invalidateQueries({queryKey: ['lobbies']})
             await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
@@ -73,6 +83,7 @@ export function useLobbies(lobbyId?: string) {
         getLobby,
         joinLobby,
         leaveLobby,
+        startSession,
         openMatchmaking,
         closeMatchmaking
     }
