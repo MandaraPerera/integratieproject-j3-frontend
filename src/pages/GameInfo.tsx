@@ -1,4 +1,4 @@
-import {Button, HStack, VStack} from "@chakra-ui/react";
+import {Box, Heading, HStack, VStack} from "@chakra-ui/react";
 import {useNavigate, useParams} from "react-router-dom";
 import {ActiveLobbies, GameDetails} from "@/components/game";
 import {toaster} from "@/components/ui";
@@ -30,12 +30,16 @@ export function GameInfo() {
     if (isError || !game) return <Error text="Failed to load game"/>
 
     return (
-        <HStack w="100%" justify="center" gap={8}>
-            <VStack justify="start" h="100%">
-                <ActiveLobbies gameId={game.id}/>
-                <Button size="xl" onClick={handleCreateLobby} loading={isPending}>Create lobby</Button>
-            </VStack>
-            <GameDetails game={game}/>
-        </HStack>
+        <VStack p={6} gap={4}>
+            <Heading fontSize="4xl" fontWeight="800" color="pageTitle">{game.name}</Heading>
+            <HStack w="100%" maxW="800px" gap={8} align="start" p={4}>
+                <VStack justify="start" h="100%" flex={1}>
+                    <ActiveLobbies gameId={game.id}/>
+                </VStack>
+                <Box flex={1}>
+                    <GameDetails game={game} createLobby={handleCreateLobby} isPending={isPending}/>
+                </Box>
+            </HStack>
+        </VStack>
     )
 }

@@ -8,10 +8,10 @@ export function Navbar() {
     const navigate = useNavigate()
 
     return (
-        <Center w="full" h={{base: "80px", sm: "100px", md: "110px"}} bg="headerBg" color="headerText"
+        <Center w="full" h={{base: "80px", sm: "100px", md: "110px"}} bg="headerBg" color="text"
                 borderBottom="5px solid" borderColor="headerBorder" position="fixed" zIndex="sticky" py={4} shadow="sm">
             <HStack w="90%" maxW="800px" gap={0}>
-                <IconButton variant="plain" color="headerText" size="lg">
+                <IconButton variant="plain" color="text" size="lg">
                     <TbMenu3 style={{width: iconSize, height: "auto"}}/>
                 </IconButton>
                 <Spacer/>

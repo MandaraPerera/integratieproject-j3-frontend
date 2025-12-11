@@ -1,21 +1,39 @@
-import {Heading, Image, Text, VStack} from "@chakra-ui/react";
+import {Button, HStack, Image, Text, VStack} from "@chakra-ui/react";
+import type {ReactNode} from "react";
 import type {Game} from "@/model";
 
 interface GameDetailsProps {
     game: Game
+    createLobby: () => void
+    isPending: boolean
 }
 
-export function GameDetails({game}: GameDetailsProps) {
+export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
     return (
-        <VStack>
-            <Heading>{game.name}</Heading>
-            <Text>{game.description}</Text>
-            {game.maxPlayers === game.minPlayers ? (
-                <Text>Players: {game.maxPlayers}</Text>
-            ) : (
-                <Text>Players: {game.minPlayers} - {game.maxPlayers}</Text>
-            )}
-            <Image src={game.imageUrl} w="200px"/>
+        <VStack gap={6}>
+            <Image src={game.imageUrl} w="100%" rounded="lg"/>
+            <Text color="text" fontWeight="500" fontSize="lg">{game.description}</Text>
+            <HStack w="100%" mt="12">
+                <TextCard>PLAYERS</TextCard>
+                {game.maxPlayers === game.minPlayers ? (
+                    <TextCard>{game.maxPlayers}</TextCard>
+                ) : (
+                    <TextCard>{game.minPlayers} - {game.maxPlayers}</TextCard>
+                )}
+            </HStack>
+            <Button bg="primary.500" fontSize="2xl" fontWeight="700" w="100%" rounded="2xl" py={8}
+                    onClick={createLobby} loading={isPending}>
+                CREATE LOBBY
+            </Button>
         </VStack>
+    )
+}
+
+function TextCard({children}: { children: ReactNode }) {
+    return (
+        <Text p={4} bg="accentBg.600" flex={1} rounded="2xl" textAlign="center" fontSize="xl" fontWeight="700"
+              color="primary.600">
+            {children}
+        </Text>
     )
 }

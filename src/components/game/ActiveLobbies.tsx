@@ -1,5 +1,6 @@
-import {Box, Button, HStack, Text, VStack} from "@chakra-ui/react";
+import {Box, Text, VStack} from "@chakra-ui/react";
 import {useNavigate} from "react-router-dom";
+import {LobbyCard} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {useLobbies, useOpenLobbies} from "@/hooks";
@@ -40,12 +41,9 @@ export function ActiveLobbies({gameId}: ActiveLobbiesProps) {
     )
 
     return (
-        <VStack>
+        <VStack w="100%">
             {lobbies.map(lobby => (
-                <HStack key={lobby.id}>
-                    <Text>{lobby.hostUsername}'s lobby</Text>
-                    <Button onClick={() => handleJoin(lobby.id)} loading={joinLoading}>Join</Button>
-                </HStack>
+                <LobbyCard key={lobby.id} lobby={lobby} handleJoin={handleJoin} loading={joinLoading}/>
             ))}
         </VStack>
     )
