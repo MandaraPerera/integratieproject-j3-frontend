@@ -26,7 +26,7 @@ export function Lobby() {
 
         if (lobby.status === "SESSION_IN_PROGRESS") {
             const session = lobby.sessions[lobby.sessions.length - 1]
-            const gameUrl = `${session.gameUrl}/${user.id}`
+            const gameUrl = `${session.gameUrl}`
             navigate('/game-play', {state: gameUrl})
         }
     }, [lobby, navigate, user]);

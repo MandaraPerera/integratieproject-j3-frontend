@@ -68,7 +68,9 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
             })
         }
 
-        keycloak.init({onLoad: 'check-sso'}).catch(() => {
+        keycloak.init({
+            onLoad: 'check-sso'
+        }).catch(() => {
             removeAccessTokenFromAuthHeader()
             setIsInitialised(true)
         })
