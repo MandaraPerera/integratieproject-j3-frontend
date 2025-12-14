@@ -1,1 +1,2 @@
-export {LobbyCard} from './LobbyCard';
+export {LobbyCard} from './LobbyCard'
+export {NoLobbiesState} from './NoLobbiesState'

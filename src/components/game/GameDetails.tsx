@@ -1,4 +1,4 @@
-import {Button, HStack, Image, Text, VStack} from "@chakra-ui/react";
+import {Box, Button, HStack, Image, Text, VStack} from "@chakra-ui/react";
 import type {ReactNode} from "react";
 import type {Game} from "@/model";
 
@@ -11,7 +11,10 @@ interface GameDetailsProps {
 export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
     return (
         <VStack gap={6}>
-            <Image src={game.imageUrl} w="100%" rounded="lg"/>
+            <Box borderWidth={{base: "3px", sm: "5px"}} borderColor="gameCardBorder"
+                 rounded={{base: "xl", sm: "2xl"}} overflow="hidden">
+                <Image src={"/games/" + game.imageUrl}/>
+            </Box>
             <Text color="text" fontWeight="500" fontSize="lg">{game.description}</Text>
             <HStack w="100%" mt="12">
                 <TextCard>PLAYERS</TextCard>

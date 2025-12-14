@@ -53,7 +53,7 @@ export const system = createSystem(defaultConfig, {
                     value: "colors.primary.500"
                 },
                 gameCardBorder: {
-                    value: "colors.primary.600"
+                    value: "hsl(0, 0%, 100%)"
                 }
             }
         }
