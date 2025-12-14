@@ -11,3 +11,7 @@ export type ActiveLobbyResponse = {
     playersInLobby: number
     maxPlayers: number
 }
+
+export type GameSessionUrlResponse = {
+    gameUrl: string
+}

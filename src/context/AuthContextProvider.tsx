@@ -25,8 +25,6 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
         function updateUserFromToken() {
             if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
 
-            console.log(keycloak)
-
             setUser({
                 id: keycloak.idTokenParsed.sub ?? "",
                 name: keycloak.idTokenParsed.name,

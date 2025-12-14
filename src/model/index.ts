@@ -1,4 +1,4 @@
-export type {GamePreview, ActiveLobbyResponse} from './api/response'
+export type {GamePreview, ActiveLobbyResponse, GameSessionUrlResponse} from './api/response'
 
 export {Role, type RoleType} from './enum/role'
 

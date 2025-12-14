@@ -6,7 +6,11 @@ export {
 export {
     readGame,
     readGames
-} from './games'
+} from './game'
+
+export {
+    readGameSessionGameUrl
+} from './game-session'
 
 export {
     createLobby,
