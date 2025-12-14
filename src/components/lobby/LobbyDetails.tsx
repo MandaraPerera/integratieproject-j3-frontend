@@ -1,7 +1,8 @@
-import {Button} from "@chakra-ui/react";
+import {Button, Heading, Text, VStack} from "@chakra-ui/react";
 import {toaster} from "@/components/ui";
 import {useLobbies} from "@/hooks";
 import type {Lobby} from "@/model";
+import {formatDate} from "@/util";
 
 interface LobbyDetailsProps {
     lobby: Lobby
@@ -41,8 +42,18 @@ export function LobbyDetails({lobby, refetch}: LobbyDetailsProps) {
     }
 
     return (
-        <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}>
-            {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
-        </Button>
+        <VStack bg="bg.lobbyCardOuter" p={2} rounded="2xl" w="100%">
+            <Heading color="text.lobbyCard">DETAILS</Heading>
+            <VStack bg="bg.lobbyCardInner" w="100%" rounded="xl" p={2}>
+                <Text>{lobby.game.name}</Text>
+                <Text>{lobby.game.description}</Text>
+                <Text>{formatDate(lobby.startedAt)}</Text>
+                <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}
+                        w="100%" bg="bg.lobbyDetailsButton" color="revert"
+                >
+                    {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
+                </Button>
+            </VStack>
+        </VStack>
     )
 }

@@ -5,7 +5,7 @@ export type GamePreview = {
 
 export type ActiveLobbyResponse = {
     id: string
-    startedAt: Date
+    startedAt: string
     status: string
     hostUsername: string
     playersInLobby: number

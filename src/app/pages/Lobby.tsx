@@ -68,15 +68,21 @@ export function Lobby() {
     return (
         <ProtectedRoute allowedIds={lobby.players.map(p => p.playerId)}>
             <Center>
-                <HStack bg="blue" w="100%" maxW="800px">
-                    <VStack bg="red" flex={1}>
-                        <LobbyPlayers players={lobby.players}/>
+                <HStack w="100%" maxW="800px" py={4} align="start">
+                    <VStack flex={1}>
+                        <LobbyPlayers players={lobby.players} maxPlayers={lobby.game.maxPlayers}/>
                         <LobbySessions sessions={lobby.sessions}/>
                     </VStack>
-                    <VStack bg="yellow" flex={1}>
+                    <VStack flex={1}>
                         <LobbyDetails lobby={lobby} refetch={refetch}/>
-                        <Button onClick={handleStartSession} loading={isPendingStartSession}>Start Session</Button>
-                        <Button onClick={handleLeave} loading={isPendingLeave}>Leave</Button>
+                        <Button onClick={handleStartSession} loading={isPendingStartSession}
+                                w="100%" bg="bg.lobbyButton" fontSize="lg" fontWeight="700" py={6} rounded="2xl">
+                            START SESSION
+                        </Button>
+                        <Button onClick={handleLeave} loading={isPendingLeave}
+                                w="100%" bg="bg.lobbyButton" fontSize="lg" fontWeight="700" py={6} rounded="2xl">
+                            LEAVE
+                        </Button>
                     </VStack>
                 </HStack>
             </Center>

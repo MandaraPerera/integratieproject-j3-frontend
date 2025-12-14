@@ -3,7 +3,7 @@ import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import type {ReactNode} from "react";
 import {ColorModeProvider} from "@/components/ui";
 import {AuthContextProvider} from "@/context";
-import {system} from "@/theme/theme.ts";
+import {system} from "@/theme";
 
 interface ProviderProps {
     children: ReactNode

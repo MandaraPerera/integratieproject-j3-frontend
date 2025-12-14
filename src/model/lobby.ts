@@ -2,8 +2,8 @@ import type {Game, GameSession} from "@/model";
 
 export type Lobby = {
     id: string
-    startedAt: Date
-    endedAt: Date | null
+    startedAt: string
+    endedAt: string | null
     status: string
     isMatchmakingOpen: boolean
     game: Game
@@ -16,5 +16,5 @@ export type LobbyPlayer = {
     playerId: string
     username: string
     isHost: boolean
-    joinedAt: Date
+    joinedAt: string
 }

@@ -39,6 +39,7 @@ export const system = createSystem(defaultConfig, {
                     500: {value: "hsl(55, 100%, 60%)"}
                 },
                 gray: {
+                    100: {value: "hsl(240, 10%, 90%)"},
                     800: {value: "hsl(240, 13%, 22%)"},
                 }
             }
@@ -50,15 +51,16 @@ export const system = createSystem(defaultConfig, {
                     lobbyCard: {value: "colors.peach.200"},
                     textCard: {value: "colors.peach.400"},
                     lobbyButton: {value: "colors.purple.500"},
-                    lobbyPlayersOuter: {value: "colors.purple.500"},
-                    lobbyPlayersInner: {value: "colors.white"},
+                    lobbyCardOuter: {value: "colors.purple.500"},
+                    lobbyCardInner: {value: "colors.white"},
                     lobbyPlayerType: {value: "colors.purple.500"},
+                    lobbyDetailsButton: {value: "colors.gray.100"},
                 },
                 text: {
                     navbar: {value: "colors.gray.800"},
                     textCard: {value: "colors.purple.600"},
                     lobbyCardPlayers: {value: "colors.orange.700"},
-                    lobbyPlayerCard: {value: "colors.white"},
+                    lobbyCard: {value: "colors.white"},
                 },
                 border: {
                     navbar: {value: "colors.orange.400"},
