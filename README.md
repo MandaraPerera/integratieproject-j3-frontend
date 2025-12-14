@@ -1,4 +1,4 @@
-# GameInfo Platform Frontend
+# Game Platform Frontend
 
 ## 1. Development
 

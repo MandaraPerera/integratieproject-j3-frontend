@@ -1,7 +1,7 @@
 import {useLocation} from "react-router-dom";
 import {Error} from "@/components/util";
 
-export function GamePlay() {
+export function GameSession() {
     const {state: gameUrl} = useLocation() as { state: string | null }
 
     if (!gameUrl) return <Error text="Failed to load game"/>

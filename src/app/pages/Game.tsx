@@ -7,7 +7,7 @@ import {Error, Loading} from "@/components/util";
 import {AuthContext} from "@/context";
 import {useGames, useLobbies} from "@/hooks";
 
-export function GameInfo() {
+export function Game() {
     const navigate = useNavigate()
     const {user, login} = useContext(AuthContext)
     const {gameId} = useParams<{ gameId: string }>()

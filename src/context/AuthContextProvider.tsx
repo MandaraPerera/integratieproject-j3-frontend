@@ -1,7 +1,6 @@
 import Keycloak from "keycloak-js";
 import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
-import {toaster} from "@/components/ui";
 import type {RoleType, User} from "@/model";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "@/services";
 import {AuthContext} from "./AuthContext";
@@ -85,11 +84,7 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
     }, []);
 
     function login() {
-        keycloak.login().then(() => {
-            toaster.create({
-                title: "Logged in successfully!"
-            })
-        })
+        keycloak.login().then()
     }
 
     function logout() {
