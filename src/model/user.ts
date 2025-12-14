@@ -1,3 +1,5 @@
+import type {RoleType} from "@/model/enum/role.ts";
+
 export type User = {
     id: string
     name: string
@@ -5,5 +7,5 @@ export type User = {
     givenName: string
     familyName: string
     email: string
-    roles: string[]
+    roles: RoleType[]
 }

@@ -23,11 +23,25 @@ export const system = createSystem(defaultConfig, {
                 bg: {
                     value: "hsl(35, 94%, 94%)"
                 },
+                accentBg: {
+                    400: {
+                        value: "hsl(35, 90%, 90%)"
+                    },
+                    500: {
+                        value: "hsl(35, 80%, 88%)"
+                    },
+                    600: {
+                        value: "hsl(35, 75%, 85%)"
+                    }
+                },
                 headerBg: {
                     value: "hsl(0, 0%, 100%)"
                 },
-                headerText: {
+                text: {
                     value: "hsl(240, 13%, 22%)"
+                },
+                pageTitle: {
+                    value: "hsl(19, 49%, 48%)"
                 },
                 headerBorder: {
                     value: "hsl(20, 54%, 69%)"

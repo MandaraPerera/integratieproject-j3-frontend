@@ -2,7 +2,7 @@ import Keycloak from "keycloak-js";
 import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
 import {toaster} from "@/components/ui";
-import type {User} from "@/model";
+import type {RoleType, User} from "@/model";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "@/services";
 import {AuthContext} from "./AuthContext";
 
@@ -35,7 +35,7 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
                 givenName: keycloak.idTokenParsed.given_name,
                 familyName: keycloak.idTokenParsed.family_name,
                 email: keycloak.idTokenParsed.email,
-                roles: keycloak.tokenParsed.realm_access?.roles ?? []
+                roles: keycloak.tokenParsed.realm_access?.roles as RoleType[] ?? []
             })
         }
 
@@ -68,7 +68,9 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
             })
         }
 
-        keycloak.init({onLoad: 'check-sso'}).catch(() => {
+        keycloak.init({
+            onLoad: 'check-sso'
+        }).catch(() => {
             removeAccessTokenFromAuthHeader()
             setIsInitialised(true)
         })
