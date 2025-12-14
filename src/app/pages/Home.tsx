@@ -9,7 +9,7 @@ export function Home() {
     const {getGames: {data: games, isLoading, isError}} = useGames()
 
     const navigateToLobby = (gameId: string) => {
-        navigate('/game-info/' + gameId)
+        navigate('/game/' + gameId)
     }
 
     if (isLoading) return <Loading text="Games are being loaded"/>
@@ -23,7 +23,7 @@ export function Home() {
             <SimpleGrid columns={2} w="90%" maxW="800px" gap={{base: 2, sm: 4}} mt={4}>
                 {games.map(game => (
                     <AspectRatio key={game.id} ratio={1} cursor="pointer" onClick={() => navigateToLobby(game.id)}>
-                        <Box borderWidth={{base: "5px", sm: "8px"}} borderColor="gameCardBorder"
+                        <Box borderWidth={{base: "5px", sm: "8px"}} borderColor="border.gameCard"
                              rounded={{base: "2xl", sm: "4xl"}}>
                             <Image src={"/games/" + game.imageUrl}/>
                         </Box>

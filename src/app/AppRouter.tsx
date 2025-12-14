@@ -8,8 +8,8 @@ export function AppRouter() {
             <GeneralLayout>
                 <Routes>
                     <Route path="/" element={<Home/>}/>
-                    <Route path="/game-info/:gameId" element={<Game/>}/>
-                    <Route path="/game-play" element={<GameSession/>}/>
+                    <Route path="/game/:gameId" element={<Game/>}/>
+                    <Route path="/game-session/:sessionId" element={<GameSession/>}/>
                     <Route path="/lobby/:lobbyId" element={<Lobby/>}/>
                     <Route path="/profile" element={<Profile/>}/>
                     <Route path="*" element={<NotFound/>}/>

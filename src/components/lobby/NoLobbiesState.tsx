@@ -5,7 +5,7 @@ export function NoLobbiesState() {
     return (
         <EmptyState.Root size="lg">
             <EmptyState.Content>
-                <EmptyState.Indicator color="primary.500">
+                <EmptyState.Indicator color="icon.emptyState">
                     <TbUsersGroup/>
                 </EmptyState.Indicator>
                 <VStack textAlign="center">

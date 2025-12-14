@@ -1,6 +1,7 @@
-import {Button, Text, VStack} from "@chakra-ui/react";
+import {Button, Center, HStack, VStack} from "@chakra-ui/react";
 import {useCallback, useContext, useEffect} from "react";
 import {useNavigate, useParams} from "react-router-dom";
+import {LobbyDetails, LobbyPlayers, LobbySessions} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
 import {AuthContext} from "@/context";
@@ -16,8 +17,6 @@ export function Lobby() {
         getLobby: {data: lobby, isLoading, isError, refetch},
         leaveLobby: {mutate: leaveLobby, isPending: isPendingLeave},
         startSession: {mutate: startSession, isPending: isPendingStartSession},
-        openMatchmaking: {mutate: openMatchmaking, isPending: isPendingOpenMM},
-        closeMatchmaking: {mutate: closeMatchmaking, isPending: isPendingCloseMM}
     } = useLobbies(lobbyId)
 
     useEffect(() => {
@@ -26,8 +25,7 @@ export function Lobby() {
 
         if (lobby.status === "SESSION_IN_PROGRESS") {
             const session = lobby.sessions[lobby.sessions.length - 1]
-            const gameUrl = `${session.gameUrl}`
-            navigate('/game-play', {state: gameUrl})
+            navigate('/game-session/' + session.id)
         }
     }, [lobby, navigate, user]);
 
@@ -60,52 +58,28 @@ export function Lobby() {
         })
     }
 
-    const handleToggleMatchmaking = () => {
-        if (!lobby) return
-
-        if (lobby.isMatchmakingOpen) {
-            closeMatchmaking(lobby.id, {
-                onSuccess: () => refetch(),
-                onError: () => {
-                    toaster.create({
-                        type: "error",
-                        title: "Failed to open matchmaking"
-                    })
-                }
-            })
-        } else {
-            openMatchmaking(lobby.id, {
-                onSuccess: () => refetch(),
-                onError: () => {
-                    toaster.create({
-                        type: "error",
-                        title: "Failed to close matchmaking"
-                    })
-                }
-            })
-        }
-    }
+    if (isLoading) return <Loading text="Loading lobby"/>
 
     if (!lobbyId) return <Error text="Error loading lobby data"/>
     if (!user) return <Error text="Error loading user data"/>
 
-    if (isLoading) return <Loading text="Loading lobby"/>
     if (isError || !lobby) return <Error text="Failed to load lobby"/>
 
     return (
         <ProtectedRoute allowedIds={lobby.players.map(p => p.playerId)}>
-            <VStack>
-                <Text>you: {user.username}</Text>
-                <Text>Players:</Text>
-                {lobby.players.map(p => (
-                    <Text key={p.id}>{p.username} - {p.isHost ? "host" : "speler"}</Text>
-                ))}
-                <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}>
-                    {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
-                </Button>
-                <Button onClick={handleStartSession} loading={isPendingStartSession}>Start session</Button>
-                <Button onClick={handleLeave} loading={isPendingLeave}>Leave</Button>
-            </VStack>
+            <Center>
+                <HStack bg="blue" w="100%" maxW="800px">
+                    <VStack bg="red" flex={1}>
+                        <LobbyPlayers players={lobby.players}/>
+                        <LobbySessions sessions={lobby.sessions}/>
+                    </VStack>
+                    <VStack bg="yellow" flex={1}>
+                        <LobbyDetails lobby={lobby} refetch={refetch}/>
+                        <Button onClick={handleStartSession} loading={isPendingStartSession}>Start Session</Button>
+                        <Button onClick={handleLeave} loading={isPendingLeave}>Leave</Button>
+                    </VStack>
+                </HStack>
+            </Center>
         </ProtectedRoute>
     )
 }

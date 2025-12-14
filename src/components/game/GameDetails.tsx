@@ -11,11 +11,11 @@ interface GameDetailsProps {
 export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
     return (
         <VStack gap={6}>
-            <Box borderWidth={{base: "3px", sm: "5px"}} borderColor="gameCardBorder"
+            <Box borderWidth={{base: "3px", sm: "5px"}} borderColor="border.gameCard"
                  rounded={{base: "xl", sm: "2xl"}} overflow="hidden">
                 <Image src={"/games/" + game.imageUrl}/>
             </Box>
-            <Text color="text" fontWeight="500" fontSize="lg">{game.description}</Text>
+            <Text fontWeight="500" fontSize="lg">{game.description}</Text>
             <HStack w="100%" mt="12">
                 <TextCard>PLAYERS</TextCard>
                 {game.maxPlayers === game.minPlayers ? (
@@ -24,7 +24,7 @@ export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
                     <TextCard>{game.minPlayers} - {game.maxPlayers}</TextCard>
                 )}
             </HStack>
-            <Button bg="primary.500" fontSize="2xl" fontWeight="700" w="100%" rounded="2xl" py={8}
+            <Button bg="bg.lobbyButton" fontSize="2xl" fontWeight="700" w="100%" rounded="2xl" py={8}
                     onClick={createLobby} loading={isPending}>
                 CREATE LOBBY
             </Button>
@@ -34,8 +34,8 @@ export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
 
 function TextCard({children}: { children: ReactNode }) {
     return (
-        <Text p={4} bg="accentBg.600" flex={1} rounded="2xl" textAlign="center" fontSize="xl" fontWeight="700"
-              color="primary.600">
+        <Text p={4} bg="bg.textCard" flex={1} rounded="2xl" textAlign="center" fontSize="xl" fontWeight="700"
+              color="text.textCard">
             {children}
         </Text>
     )

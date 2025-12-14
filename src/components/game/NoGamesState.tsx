@@ -5,7 +5,7 @@ export function NoGamesState() {
     return (
         <EmptyState.Root size="lg">
             <EmptyState.Content>
-                <EmptyState.Indicator color="primary.500">
+                <EmptyState.Indicator color="icon.emptyState">
                     <TbDeviceGamepad/>
                 </EmptyState.Indicator>
                 <VStack textAlign="center">

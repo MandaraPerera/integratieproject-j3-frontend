@@ -18,12 +18,3 @@ export type LobbyPlayer = {
     isHost: boolean
     joinedAt: Date
 }
-
-export type ActiveLobbyResponse = {
-    id: string
-    startedAt: Date
-    status: string
-    hostUsername: string
-    playersInLobby: number
-    maxPlayers: number
-}

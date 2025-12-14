@@ -29,7 +29,7 @@ export function ProfileIcon({iconSize}: ProfileIconProps) {
                 </IconButton>
             </Menu.Trigger>
             <Menu.Positioner>
-                <Menu.Content bg="white">
+                <Menu.Content>
                     {user ?
                         <Menu.Item value="profile" onClick={() => navigate("/profile")}>Profile</Menu.Item> :
                         <Menu.Item value="profile" onClick={login}>Login</Menu.Item>
