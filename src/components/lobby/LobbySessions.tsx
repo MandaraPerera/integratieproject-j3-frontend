@@ -14,7 +14,7 @@ export function LobbySessions({sessions, now}: LobbySessionsProps) {
             <Heading color="text.lobbyCard">SESSIONS ({sessions.length})</Heading>
             <Box bg="bg.lobbyCardInner" w="100%" rounded="xl" py={2} minH="20px">
                 {sessions.length === 0
-                    ? <Text>No game sessions have been played yet</Text>
+                    ? <Text textAlign="center">No game sessions have been played yet.</Text>
                     : <Table.Root>
                         <Table.Header>
                             <Table.Row>
