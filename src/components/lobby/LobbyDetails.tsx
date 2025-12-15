@@ -2,14 +2,15 @@ import {Button, Heading, Text, VStack} from "@chakra-ui/react";
 import {toaster} from "@/components/ui";
 import {useLobbies} from "@/hooks";
 import type {Lobby} from "@/model";
-import {formatDate} from "@/util";
+import {formatTime} from "@/util";
 
 interface LobbyDetailsProps {
     lobby: Lobby
     refetch: () => void
+    now: number
 }
 
-export function LobbyDetails({lobby, refetch}: LobbyDetailsProps) {
+export function LobbyDetails({lobby, refetch, now}: LobbyDetailsProps) {
     const {
         openMatchmaking: {mutate: openMatchmaking, isPending: isPendingOpenMM},
         closeMatchmaking: {mutate: closeMatchmaking, isPending: isPendingCloseMM}
@@ -45,11 +46,11 @@ export function LobbyDetails({lobby, refetch}: LobbyDetailsProps) {
         <VStack bg="bg.lobbyCardOuter" p={2} rounded="2xl" w="100%">
             <Heading color="text.lobbyCard">DETAILS</Heading>
             <VStack bg="bg.lobbyCardInner" w="100%" rounded="xl" p={2}>
-                <Text>{lobby.game.name}</Text>
-                <Text>{lobby.game.description}</Text>
-                <Text>{formatDate(lobby.startedAt)}</Text>
+                <Heading>{lobby.game.name}</Heading>
+                <Text px={2}>{lobby.game.description}</Text>
+                <Text mt={8}>Lobby started at {formatTime(lobby.startedAt, now)}</Text>
                 <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}
-                        w="100%" bg="bg.lobbyDetailsButton" color="revert"
+                        w="100%" bg="bg.lobbyDetailsButton" color="revert" rounded="lg"
                 >
                     {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
                 </Button>

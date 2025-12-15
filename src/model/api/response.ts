@@ -12,6 +12,10 @@ export type ActiveLobbyResponse = {
     maxPlayers: number
 }
 
-export type GameSessionUrlResponse = {
+export type GameSessionInProgressResponse = {
     gameUrl: string
+    lobbyId: string
+    ended: boolean
+    winner: string | null,
+    players: string[]
 }

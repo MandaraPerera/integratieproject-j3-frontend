@@ -1,1 +1,2 @@
-export {formatDate} from './format'
+export {formatTime} from './format'
+export {formatTimeAgo} from './format'

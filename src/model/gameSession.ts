@@ -4,5 +4,10 @@ export type GameSession = {
     endedAt: string | null
     gameUrl: string
     winner: string | null
-    players: string[]
+    players: GameSessionPlayer[]
+}
+
+export type GameSessionPlayer = {
+    playerId: string
+    username: string
 }
