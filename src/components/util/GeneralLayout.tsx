@@ -11,7 +11,7 @@ export function GeneralLayout({children}: GeneralLayoutProps) {
     return (
         <>
             <Navbar/>
-            <Container pt={{base: "80px", sm: "100px", md: "110px"}} h="100dvh">
+            <Container pt={{base: "80px", sm: "100px", md: "110px"}} h="100dvh" bg="bg.body" color="text.body">
                 {children}
             </Container>
             <Toaster/>

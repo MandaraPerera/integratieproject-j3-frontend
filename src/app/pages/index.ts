@@ -1,5 +1,5 @@
-export {GameInfo} from './GameInfo'
-export {GamePlay} from './GamePlay'
+export {Game} from './Game'
+export {GameSession} from './GameSession'
 export {Home} from './Home'
 export {Lobby} from './Lobby'
 export {NotFound} from './NotFound'

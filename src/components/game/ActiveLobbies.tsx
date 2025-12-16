@@ -1,6 +1,6 @@
-import {Box, Text, VStack} from "@chakra-ui/react";
+import {VStack} from "@chakra-ui/react";
 import {useNavigate} from "react-router-dom";
-import {LobbyCard} from "@/components/lobby";
+import {LobbyCard, NoLobbiesState} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {useLobbies, useOpenLobbies} from "@/hooks";
@@ -34,11 +34,7 @@ export function ActiveLobbies({gameId}: ActiveLobbiesProps) {
 
     if (fetchError || !lobbies) return <Error text="Failed to load lobbies"/>
 
-    if (lobbies.length === 0) return (
-        <Box>
-            <Text>No joinable lobbies</Text>
-        </Box>
-    )
+    if (lobbies.length === 0) return <NoLobbiesState/>
 
     return (
         <VStack w="100%">

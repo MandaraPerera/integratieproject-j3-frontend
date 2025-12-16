@@ -1,18 +1,29 @@
-import {Box, Heading, HStack, VStack} from "@chakra-ui/react";
+import {Box, HStack, VStack} from "@chakra-ui/react";
+import {useContext} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {ActiveLobbies, GameDetails} from "@/components/game";
 import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
+import {AuthContext} from "@/context";
 import {useGames, useLobbies} from "@/hooks";
 
-export function GameInfo() {
+export function Game() {
     const navigate = useNavigate()
+    const {user, login} = useContext(AuthContext)
     const {gameId} = useParams<{ gameId: string }>()
     const {getGame: {data: game, isLoading, isError}} = useGames(gameId)
     const {addLobby: {mutate: addLobby, isPending}} = useLobbies();
 
     const handleCreateLobby = async () => {
         if (!game) return
+        if (!user) {
+            toaster.create({
+                type: "error",
+                title: "Please login to create a lobby"
+            })
+            return login()
+        }
+
         addLobby(game.id, {
             onSuccess: (lobby) => {
                 navigate('/lobby/' + lobby.id)
@@ -31,7 +42,6 @@ export function GameInfo() {
 
     return (
         <VStack p={6} gap={4}>
-            <Heading fontSize="4xl" fontWeight="800" color="pageTitle">{game.name}</Heading>
             <HStack w="100%" maxW="800px" gap={8} align="start" p={4}>
                 <VStack justify="start" h="100%" flex={1}>
                     <ActiveLobbies gameId={game.id}/>

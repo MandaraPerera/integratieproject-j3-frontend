@@ -9,15 +9,16 @@ interface LobbyCardProps {
 
 export function LobbyCard({lobby, handleJoin, loading}: LobbyCardProps) {
     return (
-        <HStack bg="accentBg.400" py={2} px={4} w="100%" rounded="xl" borderBottomWidth="3px"
-                borderColor="accentBg.600">
+        <HStack bg="bg.lobbyCard" py={2} px={4} w="100%" rounded="xl" borderBottomWidth="3px"
+                borderColor="border.lobbyCard">
             <VStack w="100%" align="start">
-                <Text fontSize="lg" fontWeight="700" color="primary.600">{lobby.hostUsername}'s lobby</Text>
-                <Text fontSize="lg" fontWeight="700"
-                      color="pageTitle">{lobby.playersInLobby}/{lobby.maxPlayers} Players</Text>
+                <Text fontSize="lg" fontWeight="700">{lobby.hostUsername}'s lobby</Text>
+                <Text fontSize="lg" fontWeight="700" color="text.lobbyCardPlayers">
+                    {lobby.playersInLobby}/{lobby.maxPlayers} Players
+                </Text>
             </VStack>
             <Button onClick={() => handleJoin(lobby.id)} loading={loading}
-                    rounded="full" px={6} bg="primary.500" fontSize="lg" fontWeight="600">
+                    rounded="full" px={6} bg="bg.lobbyButton" fontSize="lg" fontWeight="600">
                 JOIN
             </Button>
         </HStack>

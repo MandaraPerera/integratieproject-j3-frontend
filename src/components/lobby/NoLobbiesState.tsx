@@ -1,17 +1,17 @@
 import {EmptyState, VStack} from "@chakra-ui/react";
-import {TbDeviceGamepad} from "react-icons/tb";
+import {TbUsersGroup} from "react-icons/tb";
 
-export function NoGamesState() {
+export function NoLobbiesState() {
     return (
         <EmptyState.Root size="lg">
             <EmptyState.Content>
-                <EmptyState.Indicator color="primary.500">
-                    <TbDeviceGamepad/>
+                <EmptyState.Indicator color="icon.emptyState">
+                    <TbUsersGroup/>
                 </EmptyState.Indicator>
                 <VStack textAlign="center">
-                    <EmptyState.Title>No games available</EmptyState.Title>
+                    <EmptyState.Title>No lobbies available</EmptyState.Title>
                     <EmptyState.Description>
-                        There are no games ready to be played right now. Check back later!
+                        There are no lobbies ready to be joined right now. Create one or check back later!
                     </EmptyState.Description>
                 </VStack>
             </EmptyState.Content>
