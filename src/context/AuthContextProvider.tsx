@@ -1,4 +1,4 @@
-import Keycloak from "keycloak-js";
+import Keycloak, {type KeycloakConfig} from "keycloak-js";
 import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
 import type {RoleType, User} from "@/model";
@@ -9,7 +9,7 @@ interface AuthContextProviderProps {
     children: ReactNode;
 }
 
-const keycloakConfig = {
+const keycloakConfig: KeycloakConfig = {
     url: import.meta.env.VITE_KC_URL,
     realm: import.meta.env.VITE_KC_REALM,
     clientId: import.meta.env.VITE_KC_CLIENT_ID,
