@@ -1,3 +1,4 @@
+export {Friends} from './Friends'
 export {Game} from './Game'
 export {GameSession} from './GameSession'
 export {Home} from './Home'
