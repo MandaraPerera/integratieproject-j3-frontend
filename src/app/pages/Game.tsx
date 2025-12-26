@@ -5,14 +5,14 @@ import {ActiveLobbies, GameDetails} from "@/components/game";
 import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {AuthContext} from "@/context";
-import {useGames, useLobbies} from "@/hooks";
+import {useGame, useLobbyMutations} from "@/hooks";
 
 export function Game() {
     const navigate = useNavigate()
     const {user, login} = useContext(AuthContext)
     const {gameId} = useParams<{ gameId: string }>()
-    const {getGame: {data: game, isLoading, isError}} = useGames(gameId)
-    const {addLobby: {mutate: addLobby, isPending}} = useLobbies();
+    const {data: game, isLoading, isError} = useGame(gameId)
+    const {addLobby: {mutate: addLobby, isPending}} = useLobbyMutations();
 
     const handleCreateLobby = async () => {
         if (!game) return
@@ -24,7 +24,7 @@ export function Game() {
             return login()
         }
 
-        addLobby(game.id, {
+        addLobby({gameId: game.id}, {
             onSuccess: (lobby) => {
                 navigate('/lobby/' + lobby.id)
             },

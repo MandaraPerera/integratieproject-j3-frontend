@@ -55,8 +55,10 @@ export const system = createSystem(defaultConfig, {
                     lobbyCardInner: {value: "colors.white"},
                     lobbyPlayerType: {value: "colors.purple.500"},
                     lobbyDetailsButton: {value: "colors.gray.100"},
+                    friendCard: {value: "colors.peach.400"},
                 },
                 text: {
+                    default: {value: "colors.gray.800"},
                     navbar: {value: "colors.gray.800"},
                     textCard: {value: "colors.purple.600"},
                     lobbyCardPlayers: {value: "colors.orange.700"},

@@ -24,7 +24,7 @@ export function ProfileIcon({iconSize}: ProfileIconProps) {
     return (
         <Menu.Root variant="solid">
             <Menu.Trigger asChild>
-                <IconButton variant="plain" size="lg">
+                <IconButton variant="plain" size="lg" display={{base: "none", md: "flex"}}>
                     <TbUserCircle style={{width: iconSize, height: "auto"}}/>
                 </IconButton>
             </Menu.Trigger>

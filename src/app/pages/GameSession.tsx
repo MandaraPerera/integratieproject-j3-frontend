@@ -3,20 +3,21 @@ import {useQueryClient} from "@tanstack/react-query";
 import {useContext} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
+import {lobbyKeys} from "@/config";
 import {AuthContext} from "@/context";
-import {useGameSessions} from "@/hooks";
+import {useGameSession} from "@/hooks";
 
 export function GameSession() {
     const navigate = useNavigate()
     const queryClient = useQueryClient()
     const {sessionId} = useParams<{ sessionId: string }>()
-    const {getGameSessionGameUrl: {data: gameSession, isLoading, isError}} = useGameSessions(sessionId)
+    const {data: gameSession, isLoading, isError} = useGameSession(sessionId)
     const {user} = useContext(AuthContext)
     const open = !!gameSession?.ended
 
     const navigateLobby = () => {
         if (!gameSession) return
-        queryClient.removeQueries({queryKey: ['lobbies', gameSession.lobbyId]})
+        queryClient.removeQueries({queryKey: lobbyKeys.detail(gameSession.lobbyId)})
         navigate(`/lobby/${gameSession.lobbyId}`, {replace: true})
     }
 

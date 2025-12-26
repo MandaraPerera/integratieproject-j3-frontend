@@ -6,7 +6,7 @@ import {useGames} from "@/hooks";
 
 export function Home() {
     const navigate = useNavigate()
-    const {getGames: {data: games, isLoading, isError}} = useGames()
+    const {data: games, isLoading, isError} = useGames()
 
     const navigateToLobby = (gameId: string) => {
         navigate('/game/' + gameId)

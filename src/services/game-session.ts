@@ -1,9 +1,9 @@
-import axios from "axios";
 import type {GameSessionInProgressResponse} from "@/model";
+import {api} from "@/services";
 
-const BASE_URL = '/api/game-sessions'
+const BASE_URL = '/game-sessions'
 
 export async function readGameSessionGameUrl(gameSessionId: string): Promise<GameSessionInProgressResponse> {
-    const response = await axios.get(`${BASE_URL}/${gameSessionId}`)
+    const response = await api.get(`${BASE_URL}/${gameSessionId}`)
     return response.data
 }

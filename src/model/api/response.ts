@@ -1,12 +1,10 @@
-export type GamePreview = {
+export type GamePreviewResponse = {
     id: string
     imageUrl: string
 }
 
 export type ActiveLobbyResponse = {
     id: string
-    startedAt: string
-    status: string
     hostUsername: string
     playersInLobby: number
     maxPlayers: number
