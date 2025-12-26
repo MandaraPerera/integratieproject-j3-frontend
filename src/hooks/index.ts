@@ -1,4 +1,22 @@
-export {useGames} from './useGames'
-export {useGameSessions} from './useGameSessions'
-export {useLobbies} from './useLobbies'
-export {useOpenLobbies} from './useOpenLobbies'
+export {
+    useFriendship,
+    useReceivedFriendships,
+    useSentFriendships,
+    useAcceptedFriendships,
+    useFriendshipMutations
+} from './useFriendships'
+
+export {
+    useGame,
+    useGames
+} from './useGames'
+
+export {
+    useGameSession
+} from './useGameSessions'
+
+export {
+    useLobby,
+    useOpenLobbies,
+    useLobbyMutations
+} from './useLobbies'

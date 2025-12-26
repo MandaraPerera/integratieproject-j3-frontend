@@ -8,7 +8,7 @@ export function Navbar() {
     const navigate = useNavigate()
 
     return (
-        <Center w="full" h={{base: "80px", sm: "100px", md: "110px"}} bg="bg.header" color="text.navbar"
+        <Center w="100%" h={{base: "80px", sm: "100px", md: "110px"}} bg="bg.header" color="text.navbar"
                 borderBottom="5px solid" borderColor="border.navbar" position="fixed" zIndex="sticky" py={4}
                 shadow="sm">
             <HStack w={{base: "90%", md: "95%"}} maxW="900px" gap={0}>

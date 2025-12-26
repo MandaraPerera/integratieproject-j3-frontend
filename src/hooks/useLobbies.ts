@@ -1,86 +1,106 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import type {Lobby} from "@/model";
+import {toaster} from "@/components/ui";
+import type {ActiveLobbyResponse, AppError, CreateLobbyRequest, Lobby} from "@/model";
 import {
     createLobby,
     readLobby,
+    readOpenLobbiesForGame,
     updateCloseMatchmaking,
     updateJoinLobby,
     updateLeaveLobby,
     updateOpenMatchmaking,
     updateStartSession
 } from "@/services";
+import {lobbyKeys} from "@/util";
 
-export function useLobbies(lobbyId?: string) {
-    const queryClient = useQueryClient()
-
-    const addLobby = useMutation<Lobby, Error, string>({
-        mutationFn: (gameId: string) => createLobby(gameId),
-        onSuccess: async (_lobby, gameId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', gameId]})
-        },
-        onError: (error) => console.error(error)
-    })
-
-    const getLobby = useQuery<Lobby>({
+export function useLobby(lobbyId?: string, pollingEnabled = true) {
+    return useQuery<Lobby>({
         enabled: !!lobbyId,
-        queryKey: ['lobbies', lobbyId],
+        queryKey: lobbyId ? lobbyKeys.detail(lobbyId) : lobbyKeys.detail(""),
         queryFn: () => {
             if (!lobbyId) throw new Error("No lobbyId")
             return readLobby(lobbyId)
         },
+        refetchInterval: pollingEnabled ? 1000 * 5 : false,
+        refetchIntervalInBackground: false
+    })
+}
+
+export function useOpenLobbies(gameId?: string) {
+    return useQuery<ActiveLobbyResponse[]>({
+        enabled: !!gameId,
+        queryKey: gameId ? lobbyKeys.game(gameId) : lobbyKeys.game(""),
+        queryFn: () => {
+            if (!gameId) throw new Error("No gameId")
+            return readOpenLobbiesForGame(gameId)
+        },
         refetchInterval: 1000 * 5,
         refetchIntervalInBackground: false
     })
+}
 
-    const joinLobby = useMutation<Lobby, Error, string>({
+export function useLobbyMutations() {
+    const queryClient = useQueryClient()
+
+    const addLobby = useMutation<Lobby, AppError, CreateLobbyRequest>({
+        mutationFn: (request: CreateLobbyRequest) => createLobby(request),
+        onSuccess: async (_response, request) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.game(request.gameId)})
+        },
+        onError: () => toaster.create({type: "error", title: "Request failed"})
+
+    })
+
+    const joinLobby = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateJoinLobby(lobbyId),
-        onSuccess: async (lobbyId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: (error) => console.error(error)
+        onError: () => toaster.create({type: "error", title: "Request failed"})
+
     })
 
-    const leaveLobby = useMutation<Lobby, Error, string>({
+    const leaveLobby = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateLeaveLobby(lobbyId),
-        onSuccess: async (lobbyId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: (error) => console.error(error)
+        onError: () => toaster.create({type: "error", title: "Request failed"})
+
     })
 
-    const startSession = useMutation<Lobby, Error, string>({
+    const startSession = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateStartSession(lobbyId),
-        onSuccess: async (lobbyId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: (error) => console.error(error)
+        onError: () => toaster.create({type: "error", title: "Request failed"})
     })
 
-    const openMatchmaking = useMutation<Lobby, Error, string>({
+    const openMatchmaking = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateOpenMatchmaking(lobbyId),
-        onSuccess: async (lobbyId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: (error) => console.error(error)
+        onError: () => toaster.create({type: "error", title: "Request failed"})
     })
 
-    const closeMatchmaking = useMutation<Lobby, Error, string>({
+    const closeMatchmaking = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateCloseMatchmaking(lobbyId),
-        onSuccess: async (lobbyId) => {
-            await queryClient.invalidateQueries({queryKey: ['lobbies']})
-            await queryClient.invalidateQueries({queryKey: ['lobbies', lobbyId]})
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: (error) => console.error(error)
+        onError: () => toaster.create({type: "error", title: "Request failed"})
     })
 
     return {
         addLobby,
-        getLobby,
         joinLobby,
         leaveLobby,
         startSession,

@@ -2,27 +2,22 @@
 
 ## 1. Development
 
-1. `npm install`
-2. `npm run dev`
+1. Creëer `.env` op basis van `.env.example`. Pas indien nodig velden aan.
+2. `npm install`
+3. `npm run dev`
 
 ## 2. Production
 
-### 2.1. Environment variables
+1. Creëer `.env` op basis van `.env.example`. Pas indien nodig velden aan.
+2. `docker build -t platform-service-frontend .`
 
-Creëer `.env` op basis van `.env.example`. Vul de lege variabelen in en pas indien nodig velden aan.
+## 3. Conventies
 
-### 2.2. Images
+### 3.1. Types
 
-Benodigde images:
-
-Build de images uit de andere repositories of haal ze op uit de registry.
-
-| Repo                      | Commando                                      |
-|---------------------------|-----------------------------------------------|
-| platform-service-frontend | `docker build -t platform-service-frontend .` |
-| platform-service-backend  | `docker build -t platform-service-backend .`  |
-| keycloak-idp              | `docker build -t keycloak-idp .`              |
-
-### 2.3. Start
-
-Run `docker compose up` in de root van dit project.
+- Generieke types staan in `src/model`, deze komen overeen met DTO's in de backend.
+- Enums staan in `src/model/enum`. We gebruiken een `const`-object met een afgeleid type zodat de toegestane waarden en
+  het TypeScript-type altijd overeen komen. In tegenstelling tot `enum` geeft dit geen extra runtime-code en werkt het
+  meestal beter met bundlers en moderne TypeScript-toolchains.
+- Request/response types staan in `src/model/api` en weerspiegelen de request en response records van de backend.
+  Deze worden gebruikt om zeker te zijn dat in componenten enkel de beschikbare attributen worden gebruikt.

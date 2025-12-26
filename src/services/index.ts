@@ -1,7 +1,14 @@
+export {api, setAuthToken} from './axios'
+
 export {
-    addAccessTokenToAuthHeader,
-    removeAccessTokenFromAuthHeader
-} from './auth'
+    createFriendship,
+    readFriendship,
+    readReceivedFriendships,
+    readSentFriendships,
+    readAcceptedFriendships,
+    updateAcceptFriendship,
+    deleteFriendship
+} from './friendships'
 
 export {
     readGame,
