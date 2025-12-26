@@ -1,5 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {toaster} from "@/components/ui";
+import {lobbyKeys} from "@/config";
 import type {ActiveLobbyResponse, AppError, CreateLobbyRequest, Lobby} from "@/model";
 import {
     createLobby,
@@ -11,7 +12,6 @@ import {
     updateOpenMatchmaking,
     updateStartSession
 } from "@/services";
-import {lobbyKeys} from "@/util";
 
 export function useLobby(lobbyId?: string, pollingEnabled = true) {
     return useQuery<Lobby>({

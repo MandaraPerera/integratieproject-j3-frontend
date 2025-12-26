@@ -5,6 +5,7 @@ import {useNavigate, useParams} from "react-router-dom";
 import {LobbyDetails, LobbyPlayers, LobbySessions} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
+import {lobbyKeys} from "@/config";
 import {AuthContext} from "@/context";
 import {useLobby, useLobbyMutations} from "@/hooks";
 
@@ -42,7 +43,7 @@ export function Lobby() {
         if (!lobby) return
 
         setPollingEnabled(false)
-        await queryClient.cancelQueries({queryKey: ['lobbies', lobby.id]})
+        await queryClient.cancelQueries({queryKey: lobbyKeys.detail(lobby.id)})
 
         leaveLobby(lobby.id, {
             onSuccess: () => {

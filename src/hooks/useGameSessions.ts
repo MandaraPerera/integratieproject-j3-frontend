@@ -1,7 +1,7 @@
 import {useQuery} from "@tanstack/react-query";
+import {gameSessionKeys} from "@/config";
 import type {GameSessionInProgressResponse} from "@/model";
 import {readGameSessionGameUrl} from "@/services";
-import {gameSessionKeys} from "@/util";
 
 export function useGameSession(gameSessionId?: string) {
     return useQuery<GameSessionInProgressResponse>({

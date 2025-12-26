@@ -19,6 +19,7 @@ export function FriendsNavButton({text, target}: FriendsNavButtonProps) {
         <Button onClick={() => navigate(target)} rounded="lg" colorPalette="purple"
                 variant={pathname === target ? "solid" : "ghost"}
                 color={pathname === target ? "white" : "text.default"}
+                flex={{base: 1, sm: "revert"}}
         >
             {text}
         </Button>

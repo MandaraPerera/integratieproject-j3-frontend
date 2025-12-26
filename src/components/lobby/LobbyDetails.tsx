@@ -2,7 +2,7 @@ import {Button, Heading, Text, VStack} from "@chakra-ui/react";
 import {toaster} from "@/components/ui";
 import {useLobbyMutations} from "@/hooks";
 import type {Lobby} from "@/model";
-import {formatTime} from "@/util";
+import {formatTime} from "@/utils";
 
 interface LobbyDetailsProps {
     lobby: Lobby

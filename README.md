@@ -21,3 +21,8 @@
   meestal beter met bundlers en moderne TypeScript-toolchains.
 - Request/response types staan in `src/model/api` en weerspiegelen de request en response records van de backend.
   Deze worden gebruikt om zeker te zijn dat in componenten enkel de beschikbare attributen worden gebruikt.
+
+### 3.2. Notes
+
+- De folder `src/components/ui` en zijn bestanden worden aangeleverd door het component framework Chakra-UI. De naam van
+  deze folder en files niet wijzigen.

@@ -1,7 +1,7 @@
 import {useQuery} from "@tanstack/react-query";
+import {gameKeys} from "@/config";
 import type {Game, GamePreviewResponse} from "@/model";
 import {readGame, readGames} from "@/services";
-import {gameKeys} from "@/util";
 
 export function useGame(gameId?: string) {
     return useQuery<Game>({

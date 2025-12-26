@@ -1,5 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {toaster} from "@/components/ui";
+import {friendshipKeys} from "@/config";
 import type {AppError, Friendship, SendFriendRequestRequest} from "@/model";
 import {
     createFriendship,
@@ -10,7 +11,6 @@ import {
     readSentFriendships,
     updateAcceptFriendship
 } from "@/services";
-import {friendshipKeys} from "@/util";
 
 export function useFriendship(friendshipId?: string) {
     return useQuery<Friendship>({
