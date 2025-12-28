@@ -5,3 +5,7 @@ export type CreateLobbyRequest = {
 export type SendFriendRequestRequest = {
     username: string
 }
+
+export type PlacePurchaseRequest = {
+    gameId: string
+}

@@ -8,7 +8,7 @@ export {
     readAcceptedFriendships,
     updateAcceptFriendship,
     deleteFriendship
-} from './friendships'
+} from './friendship.ts'
 
 export {
     readGame,
@@ -29,3 +29,10 @@ export {
     updateOpenMatchmaking,
     updateCloseMatchmaking
 } from './lobby'
+
+export {
+    createPurchase,
+    readPurchase,
+    updateCompletePurchase,
+    updateCancelPurchase
+} from './purchase'
