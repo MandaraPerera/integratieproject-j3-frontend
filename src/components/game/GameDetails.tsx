@@ -1,6 +1,7 @@
 import {Box, Button, HStack, Image, Text, VStack} from "@chakra-ui/react";
 import type {ReactNode} from "react";
 import type {Game} from "@/model";
+import { FavoriteButton } from "@/components/game/FavoriteButton";
 
 interface GameDetailsProps {
     game: Game
@@ -16,6 +17,12 @@ export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
                 <Image src={"/games/" + game.imageUrl}/>
             </Box>
             <Text fontWeight="500" fontSize="lg">{game.description}</Text>
+            <FavoriteButton
+                gameUuid={game.id}
+                onError={(err) => {
+                    console.error("Favorite toggle failed:", err.message);
+                }}
+            />
             <HStack w="100%" mt="12">
                 <TextCard>PLAYERS</TextCard>
                 {game.maxPlayers === game.minPlayers ? (
