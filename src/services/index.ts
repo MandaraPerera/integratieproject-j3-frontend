@@ -21,7 +21,8 @@ export {
 
 export {
     readFavourite,
-    updateToggleFavourite
+    addFavourite,
+    removeFavourite
 } from './library'
 
 export {

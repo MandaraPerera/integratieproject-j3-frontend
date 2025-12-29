@@ -10,16 +10,34 @@ type FavouriteButtonProps = {
 }
 
 export function FavouriteButton({gameId}: FavouriteButtonProps) {
-    const {user, isInitialised} = useContext(AuthContext)
-    const {data: isFavourite, isLoading, isError, refetch} = useFavourite(isInitialised, gameId)
-    const {toggleFavourite: {mutate: toggleFavourite, isPending}} = useFavouriteMutations()
+    const { user, isInitialised } = useContext(AuthContext);
+    const { data: isFavourite, isLoading, isError } = useFavourite(isInitialised, gameId);
+    const {
+        addAsFavourite,
+        removeFromFavourite,
+        addAsFavouriteAsync,
+        removeFromFavouriteAsync
+    } = useFavouriteMutations();
 
-    const label = isFavourite ? "Remove from favourites" : "Add to favourites";
+    if (!user && isInitialised) {
+        return null;
+    }
 
-    const handleToggle = () => {
+    const fav = !!isFavourite;
+    const pending = addAsFavourite.isPending || removeFromFavourite.isPending;
+    const label = fav ? "Remove from favourites" : "Add to favourites";
+
+    const handleToggle = async () => {
         if (!gameId || !user || !isInitialised || isFavourite === undefined) return;
-        toggleFavourite(gameId)
-        refetch().then()
+        try {
+            if (fav) {
+                await removeFromFavouriteAsync(gameId);
+            } else {
+                await addAsFavouriteAsync(gameId);
+            }
+        } catch (err) {
+            console.error("Favourite toggle failed", err);
+        }
     }
 
     if (isLoading || !isInitialised) {
@@ -32,7 +50,7 @@ export function FavouriteButton({gameId}: FavouriteButtonProps) {
 
     return (
         <IconButton onClick={handleToggle} aria-label="Favorite toggle" variant="surface"
-                    colorPalette={isFavourite ? "yellow" : "grey"} px={2} loading={isPending}>
+                    colorPalette={isFavourite ? "yellow" : "grey"} px={2} loading={pending}>
             {isFavourite ? <FaHeart/> : <FaRegHeart/>} {label}
         </IconButton>
     )
