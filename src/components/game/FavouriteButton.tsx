@@ -10,15 +10,14 @@ type FavouriteButtonProps = {
 }
 
 export function FavouriteButton({gameId}: FavouriteButtonProps) {
-    const {isInitialised} = useContext(AuthContext)
+    const {user, isInitialised} = useContext(AuthContext)
     const {data: isFavourite, isLoading, isError, refetch} = useFavourite(isInitialised, gameId)
     const {toggleFavourite: {mutate: toggleFavourite, isPending}} = useFavouriteMutations()
 
     const label = isFavourite ? "Remove from favourites" : "Add to favourites";
 
     const handleToggle = () => {
-        console.log("gameId: ", gameId, "favourite: ", isFavourite, "isInitialised: ", isInitialised, "")
-        if (!gameId || !isInitialised || isFavourite === undefined) return;
+        if (!gameId || !user || !isInitialised || isFavourite === undefined) return;
         toggleFavourite(gameId)
         refetch().then()
     }
@@ -29,7 +28,7 @@ export function FavouriteButton({gameId}: FavouriteButtonProps) {
         )
     }
 
-    if (isFavourite === undefined || isError) return <Error text="Failed to fetch favourite status"/>
+    if (isFavourite === undefined || isError || !user) return <Error text="Failed to fetch favourite status"/>
 
     return (
         <IconButton onClick={handleToggle} aria-label="Favorite toggle" variant="surface"
