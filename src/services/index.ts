@@ -20,6 +20,11 @@ export {
 } from './game-session'
 
 export {
+    readFavourite,
+    updateToggleFavourite
+} from './library'
+
+export {
     createLobby,
     readLobby,
     readOpenLobbiesForGame,
