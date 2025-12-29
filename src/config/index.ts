@@ -2,5 +2,6 @@ export {
     friendshipKeys,
     gameKeys,
     gameSessionKeys,
-    lobbyKeys
+    lobbyKeys,
+    favouriteKeys
 } from './queryKeys'

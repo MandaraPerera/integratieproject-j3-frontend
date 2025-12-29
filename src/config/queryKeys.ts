@@ -21,3 +21,8 @@ export const lobbyKeys = {
     detail: (id: string) => ['lobbies', 'detail', id] as const,
     game: (gameId: string) => ['lobbies', 'game', gameId] as const,
 }
+
+export const favouriteKeys = {
+    all: ['favourites'] as const,
+    detail: (gameId: string) => ['favourites', gameId] as const,
+}

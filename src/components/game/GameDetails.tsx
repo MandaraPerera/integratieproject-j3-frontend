@@ -1,5 +1,6 @@
 import {Box, Button, HStack, Image, Text, VStack} from "@chakra-ui/react";
 import type {ReactNode} from "react";
+import {FavouriteButton} from "@/components/game";
 import type {Game} from "@/model";
 
 interface GameDetailsProps {
@@ -16,6 +17,7 @@ export function GameDetails({game, createLobby, isPending}: GameDetailsProps) {
                 <Image src={"/games/" + game.imageUrl}/>
             </Box>
             <Text fontWeight="500" fontSize="lg">{game.description}</Text>
+            <FavouriteButton gameId={game.id}/>
             <HStack w="100%" mt="12">
                 <TextCard>PLAYERS</TextCard>
                 {game.maxPlayers === game.minPlayers ? (
