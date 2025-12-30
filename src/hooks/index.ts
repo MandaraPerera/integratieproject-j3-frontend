@@ -13,7 +13,8 @@ export {
 
 export {
     useGame,
-    useGames
+    useGames,
+    useFavouriteGames
 } from './useGames'
 
 export {
