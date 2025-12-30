@@ -1,7 +1,8 @@
 export {
     useFavourite,
-    useFavouriteMutations
-} from './useFavourites'
+    usePurchased,
+    useLibraryMutations
+} from './useLibraries'
 
 export {
     useFriendship,

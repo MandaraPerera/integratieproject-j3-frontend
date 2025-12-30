@@ -1,57 +1,46 @@
-import {IconButton, Skeleton} from "@chakra-ui/react";
+import {Button, Skeleton} from "@chakra-ui/react";
 import {useContext} from "react";
-import {FaHeart, FaRegHeart} from "react-icons/fa";
-import {Error} from "@/components/util";
+import {TbExclamationCircle, TbHeartMinus, TbHeartPlus} from "react-icons/tb";
+import {toaster} from "@/components/ui";
 import {AuthContext} from "@/context";
-import {useFavourite, useFavouriteMutations} from "@/hooks";
+import {useFavourite, useLibraryMutations} from "@/hooks";
 
-type FavouriteButtonProps = {
-    gameId: string;
+interface FavouriteButtonProps {
+    gameId: string
 }
 
 export function FavouriteButton({gameId}: FavouriteButtonProps) {
-    const { user, isInitialised } = useContext(AuthContext);
-    const { data: isFavourite, isLoading, isError } = useFavourite(isInitialised, gameId);
+    const {user, isInitialised} = useContext(AuthContext)
+    const {data: isFavourite, isLoading, isError} = useFavourite(isInitialised, gameId)
     const {
-        addAsFavourite,
-        removeFromFavourite,
-        addAsFavouriteAsync,
-        removeFromFavouriteAsync
-    } = useFavouriteMutations();
+        addAsFavourite: {mutate: addAsFavourite, isPending: addPending},
+        removeFromFavourite: {mutate: removeFromFavourites, isPending: removePending},
+    } = useLibraryMutations()
 
-    if (!user && isInitialised) {
-        return null;
-    }
-
-    const fav = !!isFavourite;
-    const pending = addAsFavourite.isPending || removeFromFavourite.isPending;
-    const label = fav ? "Remove from favourites" : "Add to favourites";
-
-    const handleToggle = async () => {
+    const handleToggle = () => {
         if (!gameId || !user || !isInitialised || isFavourite === undefined) return;
-        try {
-            if (fav) {
-                await removeFromFavouriteAsync(gameId);
-            } else {
-                await addAsFavouriteAsync(gameId);
-            }
-        } catch (err) {
-            console.error("Favourite toggle failed", err);
+        if (isFavourite) {
+            removeFromFavourites(gameId, {
+                onSuccess: () => toaster.create({type: "success", title: "Removed from favourites"})
+            })
+        } else {
+            addAsFavourite(gameId, {
+                onSuccess: () => toaster.create({type: "success", title: "Added to favourites"})
+            })
         }
     }
 
-    if (isLoading || !isInitialised) {
-        return (
-            <Skeleton w="160px" h="40px"/>
-        )
-    }
+    if (isLoading || !isInitialised) return <Skeleton flex={1} h="40px"/>
 
-    if (isFavourite === undefined || isError || !user) return <Error text="Failed to fetch favourite status"/>
+    if (isFavourite === undefined || isError || !user) return (
+        <Button flex={1} variant="surface" colorPalette="red" disabled={true}><TbExclamationCircle/> Favourite
+            Error</Button>
+    )
 
     return (
-        <IconButton onClick={handleToggle} aria-label="Favorite toggle" variant="surface"
-                    colorPalette={isFavourite ? "yellow" : "grey"} px={2} loading={pending}>
-            {isFavourite ? <FaHeart/> : <FaRegHeart/>} {label}
-        </IconButton>
+        <Button onClick={handleToggle} aria-label="Favorite toggle" variant="surface" flex={1}
+                colorPalette={isFavourite ? "purple" : "green"} px={2} loading={addPending || removePending}>
+            {isFavourite ? <TbHeartMinus/> : <TbHeartPlus/>} {isFavourite ? "Remove Favourite" : "Add Favourite"}
+        </Button>
     )
 }

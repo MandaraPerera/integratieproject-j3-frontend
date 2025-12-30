@@ -8,7 +8,7 @@ export {
     readAcceptedFriendships,
     updateAcceptFriendship,
     deleteFriendship
-} from './friendship.ts'
+} from './friendship'
 
 export {
     readGame,
@@ -20,9 +20,10 @@ export {
 } from './game-session'
 
 export {
-    readFavourite,
-    addFavourite,
-    removeFavourite
+    readIsFavourite,
+    readIsPurchased,
+    updateAddToFavourite,
+    updateRemoveFromFavourite
 } from './library'
 
 export {

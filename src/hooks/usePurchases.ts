@@ -21,7 +21,7 @@ export function usePurchaseMutations() {
     const addPurchase = useMutation<Purchase, AppError, PlacePurchaseRequest>({
         mutationFn: (request: PlacePurchaseRequest) => createPurchase(request),
         onSuccess: async (_response, request) => {
-            await queryClient.invalidateQueries({queryKey: purchaseKeys.all})
+            await queryClient.invalidateQueries({queryKey: purchaseKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: purchaseKeys.detail(request.gameId)})
         },
         onError: (err) => {
@@ -37,7 +37,7 @@ export function usePurchaseMutations() {
     const completePurchase = useMutation<Purchase, AppError, string>({
         mutationFn: (purchaseId: string) => updateCompletePurchase(purchaseId),
         onSuccess: async (_response, purchaseId) => {
-            await queryClient.invalidateQueries({queryKey: purchaseKeys.all})
+            await queryClient.invalidateQueries({queryKey: purchaseKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: purchaseKeys.detail(purchaseId)})
         },
         onError: (err) => completeCancelOnError(err)
@@ -46,7 +46,7 @@ export function usePurchaseMutations() {
     const cancelPurchase = useMutation<Purchase, AppError, string>({
         mutationFn: (purchaseId: string) => updateCancelPurchase(purchaseId),
         onSuccess: async (_response, purchaseId) => {
-            await queryClient.invalidateQueries({queryKey: purchaseKeys.all})
+            await queryClient.invalidateQueries({queryKey: purchaseKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: purchaseKeys.detail(purchaseId)})
         },
         onError: (err) => completeCancelOnError(err)
