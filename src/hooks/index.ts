@@ -1,4 +1,9 @@
 export {
+    useFavourite,
+    useFavouriteMutations
+} from './useFavourites'
+
+export {
     useFriendship,
     useReceivedFriendships,
     useSentFriendships,

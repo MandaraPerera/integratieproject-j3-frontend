@@ -26,3 +26,8 @@ export const purchaseKeys = {
     all: ['purchases'] as const,
     detail: (id: string) => ['purchases', id] as const,
 }
+
+export const favouriteKeys = {
+    all: ['favourites'] as const,
+    detail: (gameId: string) => ['favourites', gameId] as const,
+}
