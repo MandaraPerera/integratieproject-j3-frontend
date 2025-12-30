@@ -22,7 +22,8 @@ export {
 export {
     readFavourite,
     addFavourite,
-    removeFavourite
+    removeFavourite,
+    readFavouriteGames
 } from './library'
 
 export {
