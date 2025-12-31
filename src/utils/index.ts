@@ -1,2 +1,2 @@
 export {filterFriends} from './filterFriends'
-export {formatTime, formatTimeAgo} from './format'
+export {formatTime, formatTimeAgo, formatPrice} from './format'

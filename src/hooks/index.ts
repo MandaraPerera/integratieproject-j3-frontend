@@ -1,7 +1,8 @@
 export {
     useFavourite,
-    useFavouriteMutations
-} from './useFavourites'
+    usePurchased,
+    useLibraryMutations
+} from './useLibraries'
 
 export {
     useFriendship,
@@ -26,3 +27,8 @@ export {
     useOpenLobbies,
     useLobbyMutations
 } from './useLobbies'
+
+export {
+    usePurchase,
+    usePurchaseMutations
+} from './usePurchases'

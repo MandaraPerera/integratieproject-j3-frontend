@@ -18,8 +18,13 @@ export const gameSessionKeys = {
 
 export const lobbyKeys = {
     all: ['lobbies'] as const,
-    detail: (id: string) => ['lobbies', 'detail', id] as const,
+    detail: (id: string) => ['lobbies', id] as const,
     game: (gameId: string) => ['lobbies', 'game', gameId] as const,
+}
+
+export const purchaseKeys = {
+    all: ['purchases'] as const,
+    detail: (id: string) => ['purchases', id] as const,
 }
 
 export const favouriteKeys = {

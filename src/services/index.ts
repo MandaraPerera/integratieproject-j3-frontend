@@ -8,7 +8,7 @@ export {
     readAcceptedFriendships,
     updateAcceptFriendship,
     deleteFriendship
-} from './friendships'
+} from './friendship'
 
 export {
     readGame,
@@ -20,9 +20,10 @@ export {
 } from './game-session'
 
 export {
-    readFavourite,
-    addFavourite,
-    removeFavourite,
+    readIsFavourite,
+    readIsPurchased,
+    updateAddToFavourite,
+    updateRemoveFromFavourite,
     readFavouriteGames
 } from './library'
 
@@ -36,3 +37,10 @@ export {
     updateOpenMatchmaking,
     updateCloseMatchmaking
 } from './lobby'
+
+export {
+    createPurchase,
+    readPurchase,
+    updateCompletePurchase,
+    updateCancelPurchase
+} from './purchase'

@@ -45,7 +45,7 @@ export function useLobbyMutations() {
     const addLobby = useMutation<Lobby, AppError, CreateLobbyRequest>({
         mutationFn: (request: CreateLobbyRequest) => createLobby(request),
         onSuccess: async (_response, request) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.game(request.gameId)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -55,7 +55,7 @@ export function useLobbyMutations() {
     const joinLobby = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateJoinLobby(lobbyId),
         onSuccess: async (response) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -65,7 +65,7 @@ export function useLobbyMutations() {
     const leaveLobby = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateLeaveLobby(lobbyId),
         onSuccess: async (response) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -75,7 +75,7 @@ export function useLobbyMutations() {
     const startSession = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateStartSession(lobbyId),
         onSuccess: async (response) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -84,7 +84,7 @@ export function useLobbyMutations() {
     const openMatchmaking = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateOpenMatchmaking(lobbyId),
         onSuccess: async (response) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -93,7 +93,7 @@ export function useLobbyMutations() {
     const closeMatchmaking = useMutation<Lobby, AppError, string>({
         mutationFn: (lobbyId: string) => updateCloseMatchmaking(lobbyId),
         onSuccess: async (response) => {
-            await queryClient.invalidateQueries({queryKey: lobbyKeys.all})
+            await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})

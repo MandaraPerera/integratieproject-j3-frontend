@@ -56,7 +56,7 @@ export function useFriendshipMutations() {
     const addFriendship = useMutation<Friendship, AppError, SendFriendRequestRequest>({
         mutationFn: (request: SendFriendRequestRequest) => createFriendship(request),
         onSuccess: async (_response, request) => {
-            await queryClient.invalidateQueries({queryKey: friendshipKeys.all})
+            await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: friendshipKeys.detail(request.username)})
         },
         onError: (err) => {
@@ -77,7 +77,7 @@ export function useFriendshipMutations() {
     const acceptFriendRequest = useMutation<Friendship, AppError, string>({
         mutationFn: (friendshipId: string) => updateAcceptFriendship(friendshipId),
         onSuccess: async (_response, friendshipId) => {
-            await queryClient.invalidateQueries({queryKey: friendshipKeys.all})
+            await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})
@@ -86,7 +86,7 @@ export function useFriendshipMutations() {
     const removeFriendship = useMutation<void, AppError, string>({
         mutationFn: (friendshipId: string) => deleteFriendship(friendshipId),
         onSuccess: async (_response, friendshipId) => {
-            await queryClient.invalidateQueries({queryKey: friendshipKeys.all})
+            await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             queryClient.removeQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
         onError: () => toaster.create({type: "error", title: "Request failed"})

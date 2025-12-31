@@ -1,5 +1,4 @@
 import {Button} from "@chakra-ui/react";
-import {useEffect} from "react";
 import {useLocation, useNavigate} from "react-router-dom";
 
 interface FriendsNavButtonProps {
@@ -10,10 +9,6 @@ interface FriendsNavButtonProps {
 export function FriendsNavButton({text, target}: FriendsNavButtonProps) {
     const navigate = useNavigate();
     const {pathname} = useLocation();
-
-    useEffect(() => {
-        console.log(pathname);
-    }, [pathname]);
 
     return (
         <Button onClick={() => navigate(target)} rounded="lg" colorPalette="purple"

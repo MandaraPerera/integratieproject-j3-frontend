@@ -1,7 +1,7 @@
 import {useQuery} from "@tanstack/react-query";
 import {favouriteKeys, gameKeys} from "@/config";
-import type {Game, GamePreviewResponse, AppError} from "@/model";
-import {readGame, readGames, readFavouriteGames} from "@/services";
+import type {AppError, Game, GamePreviewResponse} from "@/model";
+import {readFavouriteGames, readGame, readGames} from "@/services";
 
 export function useGame(gameId?: string) {
     return useQuery<Game>({
@@ -23,9 +23,9 @@ export function useGames() {
     })
 }
 
-export function useFavouriteGames(isInitialised: boolean) {
+export function useFavouriteGames(loggedIn: boolean) {
     return useQuery<string[], AppError>({
-        enabled: isInitialised,
+        enabled: loggedIn,
         queryKey: favouriteKeys.all,
         queryFn: async () => {
             return await readFavouriteGames();
