@@ -16,10 +16,10 @@ export function Home() {
     // Demo games (frontend only).
     const demoGames: Array<{ id: string; imageUrl: string; title?: string }> = [
         {id: "demo-connect-four", imageUrl: "connect-four.webp", title: "Connect Four"},
-        {id: "demo-mastermind", imageUrl: "mastermind.jpeg", title: "Mastermind"},
-        {id: "demo-stratego", imageUrl: "stratego.jpg", title: "Stratego"},
+        {id: "demo-mastermind", imageUrl: "mastermind.webp", title: "Mastermind"},
+        {id: "demo-stratego", imageUrl: "stratego.webp", title: "Stratego"},
         {id: "demo-catan", imageUrl: "catan.webp", title: "Catan"},
-        {id: "demo-ticket-to-ride", imageUrl: "ticket-to-ride.avif", title: "Ticket to Ride"}
+        {id: "demo-uno", imageUrl: "uno.webp", title: "Uno"}
     ];
 
     const navigateToLobby = (gameId: string) => navigate('/game/' + gameId);
@@ -50,21 +50,17 @@ export function Home() {
                     Favourites
                 </Button>
             </ButtonGroup>
-            <SimpleGrid columns={4} w="90%" maxW="800px" gap={{base: 2, sm: 4}} mt={4}>
+            <SimpleGrid columns={{base: 2, md: 3}} w="90%" maxW="800px" gap={{base: 2, sm: 4}} mt={4}>
                 {displayed.map(game => {
                     const isDemo = game.id.startsWith("demo-");
 
                     return (
-                        <AspectRatio key={game.id} ratio={1} onClick={() => {
-                            if (!isDemo) navigateToLobby(game.id);
-                        }}>
-                            <Box borderWidth={{base: "5px", sm: "8px"}}
-                                 borderColor={isDemo ? "lightgrey" : "border.gameCard"}
-                                 rounded={{base: "2xl", sm: "4xl"}}
-                                 cursor={isDemo ? "default" : "pointer"}
-                                 opacity={isDemo ? 0.6 : 1}
-                                 pointerEvents={isDemo ? "none" : "auto"}
-                            >
+                        <AspectRatio key={game.id} ratio={1} cursor={isDemo ? "not-allowed" : "pointer"}
+                                     onClick={() => {
+                                         if (!isDemo) navigateToLobby(game.id);
+                                     }}>
+                            <Box borderWidth={{base: "5px", sm: "8px"}} borderColor="border.gameCard"
+                                 rounded={{base: "2xl", sm: "4xl"}} pointerEvents={isDemo ? "none" : "auto"}>
                                 <Image src={"/games/" + game.imageUrl} aspectRatio={1}/>
                             </Box>
                         </AspectRatio>
