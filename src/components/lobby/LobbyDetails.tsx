@@ -1,8 +1,8 @@
 import {Button, Heading, Text, VStack} from "@chakra-ui/react";
 import {toaster} from "@/components/ui";
-import {useLobbies} from "@/hooks";
+import {useLobbyMutations} from "@/hooks";
 import type {Lobby} from "@/model";
-import {formatTime} from "@/util";
+import {formatTime} from "@/utils";
 
 interface LobbyDetailsProps {
     lobby: Lobby
@@ -14,7 +14,7 @@ export function LobbyDetails({lobby, refetch, now}: LobbyDetailsProps) {
     const {
         openMatchmaking: {mutate: openMatchmaking, isPending: isPendingOpenMM},
         closeMatchmaking: {mutate: closeMatchmaking, isPending: isPendingCloseMM}
-    } = useLobbies(lobby.id)
+    } = useLobbyMutations()
 
     const handleToggleMatchmaking = () => {
         if (!lobby) return

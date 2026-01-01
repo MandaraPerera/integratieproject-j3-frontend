@@ -1,24 +1,28 @@
 import {Button, Center, HStack, VStack} from "@chakra-ui/react";
-import {useCallback, useContext, useEffect, useState} from "react";
+import {useQueryClient} from "@tanstack/react-query";
+import {useContext, useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {LobbyDetails, LobbyPlayers, LobbySessions} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
+import {lobbyKeys} from "@/config";
 import {AuthContext} from "@/context";
-import {useLobbies} from "@/hooks";
+import {useLobby, useLobbyMutations} from "@/hooks";
 
 
 export function Lobby() {
+    const queryClient = useQueryClient();
     const navigate = useNavigate()
     const {user} = useContext(AuthContext)
     const {lobbyId} = useParams<{ lobbyId: string }>()
     const [now, setNow] = useState(() => Date.now())
+    const [pollingEnabled, setPollingEnabled] = useState<boolean>(true)
 
+    const {data: lobby, isLoading, isError, refetch} = useLobby(lobbyId, pollingEnabled)
     const {
-        getLobby: {data: lobby, isLoading, isError, refetch},
         leaveLobby: {mutate: leaveLobby, isPending: isPendingLeave},
         startSession: {mutate: startSession, isPending: isPendingStartSession},
-    } = useLobbies(lobbyId)
+    } = useLobbyMutations()
 
     useEffect(() => {
         if (!lobby || !user) return
@@ -35,8 +39,11 @@ export function Lobby() {
         return () => clearInterval(id);
     }, []);
 
-    const handleLeave = useCallback(() => {
+    const handleLeave = async () => {
         if (!lobby) return
+
+        setPollingEnabled(false)
+        await queryClient.cancelQueries({queryKey: lobbyKeys.detail(lobby.id)})
 
         leaveLobby(lobby.id, {
             onSuccess: () => {
@@ -47,9 +54,10 @@ export function Lobby() {
                     type: "error",
                     title: "Failed to leave lobby"
                 })
+                setPollingEnabled(true)
             }
         })
-    }, [leaveLobby, lobby, navigate]);
+    }
 
     const handleStartSession = async () => {
         if (!lobby) return

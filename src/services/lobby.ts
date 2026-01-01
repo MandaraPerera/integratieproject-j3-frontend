@@ -1,44 +1,44 @@
-import axios from "axios";
-import type {ActiveLobbyResponse, Lobby} from "@/model";
+import type {ActiveLobbyResponse, CreateLobbyRequest, Lobby} from "@/model";
+import {api} from "@/services";
 
-const BASE_URL = '/api/lobby'
+const BASE_URL = '/lobby'
 
-export async function createLobby(gameId: string): Promise<Lobby> {
-    const response = await axios.post(`${BASE_URL}/create`, {gameId})
+export async function createLobby(request: CreateLobbyRequest): Promise<Lobby> {
+    const response = await api.post(`${BASE_URL}/create`, request)
     return response.data
 }
 
 export async function readOpenLobbiesForGame(gameId: string): Promise<ActiveLobbyResponse[]> {
-    const response = await axios.get(`${BASE_URL}/get-open?gameId=${gameId}`)
+    const response = await api.get(`${BASE_URL}/get-open?gameId=${gameId}`)
     return response.data
 }
 
 export async function readLobby(lobbyId: string): Promise<Lobby> {
-    const response = await axios.get(`${BASE_URL}/${lobbyId}`)
+    const response = await api.get(`${BASE_URL}/${lobbyId}`)
     return response.data
 }
 
 export async function updateJoinLobby(lobbyId: string): Promise<Lobby> {
-    const response = await axios.post(`${BASE_URL}/${lobbyId}/join`)
+    const response = await api.post(`${BASE_URL}/${lobbyId}/join`)
     return response.data
 }
 
 export async function updateLeaveLobby(lobbyId: string): Promise<Lobby> {
-    const response = await axios.post(`${BASE_URL}/${lobbyId}/leave`)
+    const response = await api.post(`${BASE_URL}/${lobbyId}/leave`)
     return response.data
 }
 
 export async function updateStartSession(lobbyId: string): Promise<Lobby> {
-    const response = await axios.post(`${BASE_URL}/${lobbyId}/start`)
+    const response = await api.post(`${BASE_URL}/${lobbyId}/start`)
     return response.data
 }
 
 export async function updateOpenMatchmaking(lobbyId: string): Promise<Lobby> {
-    const response = await axios.patch(`${BASE_URL}/${lobbyId}/open-matchmaking`)
+    const response = await api.patch(`${BASE_URL}/${lobbyId}/open-matchmaking`)
     return response.data
 }
 
 export async function updateCloseMatchmaking(lobbyId: string): Promise<Lobby> {
-    const response = await axios.patch(`${BASE_URL}/${lobbyId}/close-matchmaking`)
+    const response = await api.patch(`${BASE_URL}/${lobbyId}/close-matchmaking`)
     return response.data
 }

@@ -1,7 +1,14 @@
+export {api, setAuthToken} from './axios'
+
 export {
-    addAccessTokenToAuthHeader,
-    removeAccessTokenFromAuthHeader
-} from './auth'
+    createFriendship,
+    readFriendship,
+    readReceivedFriendships,
+    readSentFriendships,
+    readAcceptedFriendships,
+    updateAcceptFriendship,
+    deleteFriendship
+} from './friendship'
 
 export {
     readGame,
@@ -13,6 +20,14 @@ export {
 } from './game-session'
 
 export {
+    readIsFavourite,
+    readIsPurchased,
+    updateAddToFavourite,
+    updateRemoveFromFavourite,
+    readFavouriteGames
+} from './library'
+
+export {
     createLobby,
     readLobby,
     readOpenLobbiesForGame,
@@ -22,3 +37,10 @@ export {
     updateOpenMatchmaking,
     updateCloseMatchmaking
 } from './lobby'
+
+export {
+    createPurchase,
+    readPurchase,
+    updateCompletePurchase,
+    updateCancelPurchase
+} from './purchase'

@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {LobbyCard, NoLobbiesState} from "@/components/lobby";
 import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
-import {useLobbies, useOpenLobbies} from "@/hooks";
+import {useLobbyMutations, useOpenLobbies} from "@/hooks";
 
 interface ActiveLobbiesProps {
     gameId: string
@@ -11,10 +11,8 @@ interface ActiveLobbiesProps {
 
 export function ActiveLobbies({gameId}: ActiveLobbiesProps) {
     const navigate = useNavigate()
-    const {joinLobby: {mutate: joinLobby, isPending: joinLoading}} = useLobbies()
-    const {
-        getOpenLobbiesForGame: {data: lobbies, isLoading: fetchLoading, isError: fetchError}
-    } = useOpenLobbies(gameId)
+    const {joinLobby: {mutate: joinLobby, isPending: joinLoading}} = useLobbyMutations()
+    const {data: lobbies, isLoading: fetchLoading, isError: fetchError} = useOpenLobbies(gameId)
 
     const handleJoin = (lobbyId: string) => {
         joinLobby(lobbyId, {

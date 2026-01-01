@@ -2,7 +2,7 @@ import Keycloak, {type KeycloakConfig} from "keycloak-js";
 import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
 import type {RoleType, User} from "@/model";
-import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "@/services";
+import {setAuthToken} from "@/services";
 import {AuthContext} from "./AuthContext";
 
 interface AuthContextProviderProps {
@@ -41,36 +41,45 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
         }
 
         keycloak.onAuthSuccess = () => {
-            addAccessTokenToAuthHeader(keycloak.token)
+            setAuthToken(keycloak.token)
             updateUserFromToken()
         }
 
         keycloak.onAuthLogout = () => {
-            removeAccessTokenFromAuthHeader()
+            setAuthToken(undefined)
             setUser(undefined)
         }
 
         keycloak.onAuthError = () => {
-            removeAccessTokenFromAuthHeader()
+            setAuthToken(undefined)
             setUser(undefined)
         }
 
         keycloak.onTokenExpired = () => {
             keycloak.updateToken(-1).then(() => {
-                addAccessTokenToAuthHeader(keycloak.token)
+                setAuthToken(keycloak.token)
                 updateUserFromToken()
             }).catch(() => {
-                removeAccessTokenFromAuthHeader()
+                setAuthToken(undefined)
                 setUser(undefined)
             })
         }
 
-        keycloak.init({
-            onLoad: 'check-sso'
-        }).catch(() => {
-            removeAccessTokenFromAuthHeader()
-            setIsInitialised(true)
-        })
+        keycloak.init({onLoad: 'check-sso'})
+            .then((authenticated) => {
+                setIsInitialised(true)
+                if (authenticated) {
+                    setAuthToken(keycloak.token)
+                    updateUserFromToken()
+                } else {
+                    setAuthToken(undefined)
+                    setUser(undefined)
+                }
+            })
+            .catch(() => {
+                setAuthToken(undefined)
+                setIsInitialised(true)
+            })
 
         return () => {
             keycloak.onReady = undefined
@@ -87,7 +96,7 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
 
     function logout() {
         keycloak.logout().then(() => {
-            removeAccessTokenFromAuthHeader()
+            setAuthToken(undefined)
             setUser(undefined)
         })
     }

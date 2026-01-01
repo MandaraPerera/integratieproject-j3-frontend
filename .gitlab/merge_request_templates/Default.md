@@ -1,97 +1,50 @@
-# Merge Request Review Checklist
+# Merge Request Review Checklist (kort)
 
-> Deze checklist wordt ingevuld door de **reviewer**.
-> Alle relevante items moeten afgevinkt zijn vóór er gemerged wordt.
-
----
-
-## Issue
-
-- closes ...
+> In te vullen door de **reviewer** vóór merge.
 
 ---
 
-## 1. Scope & context
-
-- [ ] De MR beschrijving is duidelijk en verwijst naar de juiste issue(s) (`Closes #...`).
-- [ ] De wijzigingen passen binnen de afgesproken architectuur / bounded contexts.
-
----
-
-## 2. Git, branches & MR-instellingen
-
-- [ ] Branch naam volgt de afspraken van het team.
-- [ ] De juiste target branch is geselecteerd.
-- [ ] Er zijn geen ongewenste merge commits of vreemde conflicts-oplossingen.
-- [ ] Er zijn geen tijdelijke/binaire/gegenereerde bestanden mee gecommit (builds, logs, …).
+## 1. Context & scope
+- [ ] MR beschrijving is duidelijk en linkt naar de juiste issue(s).
+- [ ] Wijzigingen passen binnen de afgesproken architectuur.
 
 ---
 
-## 3. Codekwaliteit
-
-### 3.1 Leesbaarheid & structuur
-
-- [ ] Code is begrijpelijk, volgt de team conventies en coding style.
-- [ ] Namen van klassen, methodes, variabelen en packages zijn betekenisvol.
-- [ ] Geen dode code, TODO’s of tijdelijke debug code (prints, breakpoints, …) achtergelaten.
-- [ ] Complexe stukken code hebben waar nodig beknopte, nuttige comments.
-
-### 3.2 Architectuur & domein
-
-- [ ] Domeinlogica zit in de juiste laag (geen business logic in controllers of UI).
-- [ ] Boundaries tussen modules/bounded contexts worden gerespecteerd.
+## 2. Git & MR hygiene
+- [ ] Branchnaam en target branch zijn correct.
+- [ ] Geen ongewenste commits, conflicts of gegenereerde bestanden.
 
 ---
 
-## 4 CI/CD-pipeline
-
-- [ ] De pipeline is volledig groen (build, tests, code quality, …).
-- [ ] Eventuele testcontainers / integratietests met databank draaien correct.
-- [ ] Er zijn geen warnings of errors in de pipeline die genegeerd worden.
-
----
-
-## 5. Functionele controle
-
-- [ ] De acceptatiecriteria van de gekoppelde user story zijn afgedekt.
-- [ ] Edge cases (lege input, foutieve input, timeouts, …) zijn afdoende behandeld.
-- [ ] Voor breaking changes is er duidelijk afgesproken migratie- of fallback-gedrag.
+## 3. Codekwaliteit & architectuur
+- [ ] Code is leesbaar, volgt conventies en bevat geen dode/debug code.
+- [ ] Domeinlogica zit in de juiste laag; boundaries worden gerespecteerd.
+- [ ] Publieke API-wijzigingen zijn consistent en doordacht.
 
 ---
 
-## 6. Security, performance & robustness
-
-- [ ] Authenticatie en autorisatie zijn correct toegepast (Keycloak / tokens / roles).
-- [ ] Er worden geen gevoelige gegevens gelogd of naar de client gestuurd.
-- [ ] Input validatie en foutafhandeling zijn aanwezig en correct.
-- [ ] Er zijn geen duidelijke performanceproblemen (onnodige queries, loops, chatty API’s, …).
+## 4. Tests & CI
+- [ ] Relevante tests toegevoegd/aangepast (happy & unhappy paths).
+- [ ] CI/CD pipeline is groen.
 
 ---
 
-## 7. Logging, monitoring & observability
-
-- [ ] Log statements zijn informatief, niet te lawaaierig en volgen de logging conventie.
-- [ ] Belangrijke paden en fouten worden gelogd op het juiste niveau.
-- [ ] Eventuele nieuwe health- of monitoring endpoints zijn gedocumenteerd.
-
----
-
-## 8. Documentatie
-
-- [ ] Relevante documentatie is bijgewerkt (vb README).
-- [ ] Interfacewijzigingen (REST, events, messages) zijn gecommuniceerd naar de relevante teams.
-- [ ] Eventuele breaking changes zijn duidelijk gedocumenteerd in release notes / MR beschrijving.
+## 5. Functioneel & niet-functioneel
+- [ ] Acceptatiecriteria zijn afgedekt.
+- [ ] Validatie, foutafhandeling, security (auth/authz) zijn correct.
+- [ ] Geen evidente performanceproblemen.
 
 ---
 
-## 9. Beslissing reviewer
+## 6. Documentatie
+- [ ] Relevante documentatie en/of release notes zijn bijgewerkt.
 
-- [ ] **Goedgekeurd** – alles OK, klaar om te mergen.
-- [ ] **Goedgekeurd, maar met kleine opmerkingen** – opmerkingen zijn niet-blocking.
-- [ ] **Wijzigingen vereist** – merk de MR aan als “Changes requested” en som de blocking punten hieronder op.
+---
 
-### Opmerkingen / feedback
+## 7. Beslissing
+- [ ] Goedgekeurd
+- [ ] Goedgekeurd met kleine opmerkingen
+- [ ] Wijzigingen vereist
 
-- …
-- …
+**Opmerkingen:**
 - …

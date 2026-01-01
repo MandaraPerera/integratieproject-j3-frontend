@@ -1,3 +1,5 @@
+import type {Game, Purchase} from "@/model";
+
 export function formatTime(instant: string, now: number) {
     const date = new Date(instant)
     const hours = date.getHours().toString().padStart(2, '0')
@@ -18,4 +20,16 @@ export function formatTimeAgo(instant: string, now: number) {
     const formatMinutes = diffMinutes === 0 ? '' : `${diffMinutes}m `
 
     return `${formatHours}${formatMinutes}${diffSeconds}s ago`
+}
+
+export function formatPrice(item: Purchase | Game, locale = "nl-BE") {
+    const scale = item.totalPriceScale
+    const amount = item.totalPriceMinor / Math.pow(10, scale)
+
+    return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: item.currencyCode,
+        minimumFractionDigits: scale,
+        maximumFractionDigits: scale
+    }).format(amount)
 }

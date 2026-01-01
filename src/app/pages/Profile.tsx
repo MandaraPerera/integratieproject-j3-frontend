@@ -1,11 +1,20 @@
-import {Button, VStack, Center, DataList} from "@chakra-ui/react";
-import {useContext} from "react";
-import {Error} from "@/components/util";
+import {Button, Center, DataList, VStack} from "@chakra-ui/react";
+import {useContext, useEffect} from "react";
+import {Error, Loading} from "@/components/util";
 import {AuthContext} from "@/context";
 
 export function Profile() {
-    const {user, accountManagement} = useContext(AuthContext)
+    const {user, login, logout, accountManagement, isInitialised} = useContext(AuthContext)
 
+    useEffect(() => {
+        if (isInitialised) {
+            if (!user) {
+                return login()
+            }
+        }
+    }, [isInitialised, login, user]);
+
+    if (!isInitialised) return <Loading text="Loading user data"/>
     if (!user) return <Error text="Error loading user data"/>
 
     return (
@@ -44,6 +53,7 @@ export function Profile() {
                 <Button onClick={accountManagement} colorPalette="purple" variant="solid" w="full">
                     Edit Profile in Keycloak
                 </Button>
+                <Button onClick={logout}>Logout</Button>
             </VStack>
         </Center>
     )

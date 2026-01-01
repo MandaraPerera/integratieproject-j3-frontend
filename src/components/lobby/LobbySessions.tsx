@@ -1,6 +1,6 @@
 import {Box, Heading, Table, Text, VStack} from "@chakra-ui/react";
 import type {GameSession} from "@/model";
-import {formatTimeAgo} from "@/util";
+import {formatTimeAgo} from "@/utils";
 
 interface LobbySessionsProps {
     sessions: GameSession[]
