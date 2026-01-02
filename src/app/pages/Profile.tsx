@@ -10,10 +10,8 @@ export function Profile() {
     const {data: player, isLoading, isError} = usePlayer(isInitialised)
 
     useEffect(() => {
-        if (isInitialised) {
-            if (!user) {
-                return login()
-            }
+        if (isInitialised && !user) {
+            return login()
         }
     }, [isInitialised, login, user]);
 
