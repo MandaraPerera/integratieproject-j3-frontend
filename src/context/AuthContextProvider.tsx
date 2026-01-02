@@ -107,7 +107,7 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
     }
 
     function accountManagement() {
-        keycloak.accountManagement()
+        keycloak.accountManagement().then()
     }
 
     return (

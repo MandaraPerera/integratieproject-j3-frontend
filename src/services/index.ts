@@ -39,6 +39,12 @@ export {
 } from './lobby'
 
 export {
+    readPlayer,
+    readOtherPlayer,
+    updatePlayer
+} from './player'
+
+export {
     createPurchase,
     readPurchase,
     updateCompletePurchase,

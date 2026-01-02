@@ -70,7 +70,7 @@ export function useFriendshipMutations() {
                 return
             }
 
-            toaster.create({type: "error", title: "Request failed"})
+            toaster.create({type: "error", title: "Failed to send friend request"})
         }
     })
 
@@ -80,7 +80,7 @@ export function useFriendshipMutations() {
             await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
-        onError: () => toaster.create({type: "error", title: "Request failed"})
+        onError: () => toaster.create({type: "error", title: "Failed to accept friend request"})
     })
 
     const removeFriendship = useMutation<void, AppError, string>({
@@ -89,7 +89,7 @@ export function useFriendshipMutations() {
             await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             queryClient.removeQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
-        onError: () => toaster.create({type: "error", title: "Request failed"})
+        onError: () => toaster.create({type: "error", title: "Failed to remove friendship"})
     })
 
     return {

@@ -1,7 +1,7 @@
-import {Box, Center, Heading, HStack, IconButton, Link, useBreakpointValue} from "@chakra-ui/react";
-import {TbBell} from "react-icons/tb";
+import {Box, Center, Heading, HStack, IconButton, useBreakpointValue} from "@chakra-ui/react";
+import {TbBell, TbUsers} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
-import {ProfileIcon} from "@/components/navigation";
+import {ActiveLobbyIcon, ProfileIcon} from "@/components/navigation";
 
 export function Navbar() {
     const iconSize = useBreakpointValue({base: "25px", sm: "25px", md: "30px"})
@@ -14,9 +14,10 @@ export function Navbar() {
             <HStack w={{base: "90%", md: "95%"}} maxW="900px" gap={0}>
                 <Box flex={1}>
                     <HStack display={{base: "none", md: "flex"}} gap={{base: 2, md: 3}} fontWeight="500">
-                        <Link onClick={() => navigate("/shop")}>Shop</Link>
-                        <Link onClick={() => navigate("/library")}>Library</Link>
-                        <Link onClick={() => navigate("/friends")}>Friends</Link>
+                        <IconButton variant="plain" size="lg" onClick={() => navigate("/friends")}>
+                            <TbUsers style={{width: iconSize, height: "auto"}}/>
+                        </IconButton>
+                        <ActiveLobbyIcon/>
                     </HStack>
                 </Box>
                 <Heading size={{base: "3xl", sm: "4xl", md: "5xl"}} fontWeight="800"

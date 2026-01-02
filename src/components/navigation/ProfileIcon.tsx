@@ -30,11 +30,14 @@ export function ProfileIcon({iconSize}: ProfileIconProps) {
             </Menu.Trigger>
             <Menu.Positioner>
                 <Menu.Content>
-                    {user ?
-                        <Menu.Item value="profile" onClick={() => navigate("/profile")}>Profile</Menu.Item> :
+                    {user ? (
+                        <>
+                            <Menu.Item value="profile" onClick={() => navigate("/profile")}>Profile</Menu.Item>
+                            <Menu.Item value="logout" onClick={logout}>Logout</Menu.Item>
+                        </>
+                    ) : (
                         <Menu.Item value="profile" onClick={login}>Login</Menu.Item>
-                    }
-                    <Menu.Item value="logout" onClick={logout}>Logout</Menu.Item>
+                    )}
                 </Menu.Content>
             </Menu.Positioner>
         </Menu.Root>

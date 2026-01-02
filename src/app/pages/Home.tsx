@@ -41,12 +41,12 @@ export function Home() {
     return (
         <VStack>
             <ButtonGroup w="90%" maxW="800px" mt={4} display={user == null ? "none" : "inline-flex"}>
-                <Button onClick={() => setFilter("all")} colorPalette="orange" rounded="xl"
-                        variant={filter === "all" ? "outline" : "subtle"}>
+                <Button onClick={() => setFilter("all")} colorPalette="purple" rounded="xl"
+                        variant={filter === "all" ? "surface" : "ghost"}>
                     All
                 </Button>
-                <Button onClick={() => setFilter("favourites")} colorPalette="orange" rounded="xl"
-                        variant={filter === "favourites" ? "outline" : "subtle"}>
+                <Button onClick={() => setFilter("favourites")} colorPalette="purple" rounded="xl"
+                        variant={filter === "favourites" ? "surface" : "ghost"}>
                     Favourites
                 </Button>
             </ButtonGroup>

@@ -1,6 +1,6 @@
 export const Role = {
-    PLAYER: "player",
-    MODERATOR: "moderator"
+    PLAYER: 'PLAYER',
+    MODERATOR: 'MODERATOR'
 } as const
 
 export type RoleType = typeof Role[keyof typeof Role]

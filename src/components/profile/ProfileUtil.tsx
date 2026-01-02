@@ -1,0 +1,34 @@
+import {Button, Text, VStack} from "@chakra-ui/react";
+import {useContext, useState} from "react";
+import {ProfileEditDialog} from "@/components/profile";
+import {AuthContext} from "@/context";
+
+export function ProfileUtil() {
+    const {accountManagement, logout} = useContext(AuthContext)
+    const [open, setOpen] = useState<boolean>(false)
+
+    return (
+        <>
+            <VStack px={6} py={4} align="start" bg="bg.profileCard" rounded="md"
+                    border="1px solid" borderColor="border.profileCard">
+                <Button w="100%" rounded="full" onClick={accountManagement}
+                        colorPalette="purple" variant="surface">
+                    Edit account
+                </Button>
+                <Text fontSize="sm" mb={6}>Name, Email</Text>
+
+                <Button w="100%" rounded="full" colorPalette="purple" variant="surface"
+                        onClick={() => setOpen(true)}>
+                    Edit platform data
+                </Button>
+                <Text fontSize="sm">Birthdate, Country, Gender</Text>
+
+                <Button w="100%" rounded="full" mt={8} alignSelf="center" onClick={logout}
+                        colorPalette="purple">
+                    Logout
+                </Button>
+            </VStack>
+            <ProfileEditDialog open={open} setOpen={setOpen}/>
+        </>
+    )
+}

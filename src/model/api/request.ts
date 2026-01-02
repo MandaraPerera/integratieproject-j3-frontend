@@ -9,3 +9,9 @@ export type SendFriendRequestRequest = {
 export type PlacePurchaseRequest = {
     gameId: string
 }
+
+export type UpdatePlayerProfileRequest = Partial<{
+    birthDate: string
+    country: string
+    gender: string
+}>

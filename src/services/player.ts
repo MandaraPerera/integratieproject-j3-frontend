@@ -1,0 +1,19 @@
+import type {Player, UpdatePlayerProfileRequest} from "@/model";
+import {api} from "@/services/axios.ts";
+
+const BASE_URL = '/players'
+
+export async function readPlayer(): Promise<Player> {
+    const response = await api.get(`${BASE_URL}/me`)
+    return response.data
+}
+
+export async function readOtherPlayer(id: string): Promise<Player> {
+    const response = await api.get(`${BASE_URL}/${id}`)
+    return response.data
+}
+
+export async function updatePlayer(request: UpdatePlayerProfileRequest): Promise<Player> {
+    const response = await api.patch(`${BASE_URL}`, request)
+    return response.data
+}

@@ -4,5 +4,6 @@ export {
     gameSessionKeys,
     lobbyKeys,
     purchaseKeys,
-    favouriteKeys
+    favouriteKeys,
+    playerKeys
 } from './queryKeys'
