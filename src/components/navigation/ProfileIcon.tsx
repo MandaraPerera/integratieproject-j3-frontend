@@ -1,5 +1,5 @@
 import {IconButton, Menu} from "@chakra-ui/react";
-import {useContext} from "react";
+import {useContext, useId} from "react";
 import {TbUserCircle} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
 import {Tooltip} from "@/components/ui";
@@ -12,6 +12,7 @@ interface ProfileIconProps {
 export function ProfileIcon({iconSize}: ProfileIconProps) {
     const {user, login: signIn, logout: signOut} = useContext(AuthContext)
     const navigate = useNavigate()
+    const trigger = useId()
 
     const login = () => {
         signIn()
@@ -23,14 +24,14 @@ export function ProfileIcon({iconSize}: ProfileIconProps) {
     }
 
     return (
-        <Menu.Root variant="solid">
-            <Menu.Trigger asChild>
-                <Tooltip content="Profile" showArrow>
+        <Menu.Root ids={{trigger}} variant="solid">
+            <Tooltip ids={{trigger}} content="Profile" showArrow>
+                <Menu.Trigger asChild>
                     <IconButton variant="plain" size="lg" display={{base: "none", md: "flex"}}>
                         <TbUserCircle style={{width: iconSize, height: "auto"}}/>
                     </IconButton>
-                </Tooltip>
-            </Menu.Trigger>
+                </Menu.Trigger>
+            </Tooltip>
             <Menu.Positioner>
                 <Menu.Content>
                     {user ? (
