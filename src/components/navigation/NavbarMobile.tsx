@@ -1,11 +1,14 @@
 import {Center, Tabs} from "@chakra-ui/react";
-import {TbHome, TbLibrary, TbShoppingBag, TbUserCircle, TbUsers} from "react-icons/tb";
+import {useContext} from "react";
+import {TbBell, TbDeviceGamepad2, TbHome, TbUserCircle, TbUsers} from "react-icons/tb";
 import {useLocation, useNavigate} from "react-router-dom";
+import {AuthContext} from "@/context";
+import {useActiveLobby} from "@/hooks";
 
 const pathToTab: Array<[RegExp, string]> = [
-    [/^\/shop(\/|$)/, "shop"],
-    [/^\/library(\/|$)/, "library"],
     [/^\/friends(\/|$)/, "friends"],
+    [/^\/lobby(\/|$)/, "lobby"],
+    [/^\/notifications(\/|$)/, "notifications"],
     [/^\/profile(\/|$)/, "profile"],
     [/^\/($|home)/, "home"],
 ]
@@ -17,22 +20,29 @@ function tabFromPath(pathname: string) {
 export function NavbarMobile() {
     const navigate = useNavigate()
     const {pathname} = useLocation()
+    const {isInitialised} = useContext(AuthContext)
+    const {data: lobbyId} = useActiveLobby(isInitialised)
+
+    const handleToActiveLobby = () => {
+        if (!lobbyId) return
+        navigate(`/lobby/${lobbyId}`)
+    }
 
     const value = tabFromPath(pathname)
 
     const handleNavigate = (location: string) => {
         switch (location) {
-            case "shop":
-                navigate("/shop");
+            case "friends":
+                navigate("/friends");
                 break;
-            case "library":
-                navigate("/library");
+            case "lobby":
+                handleToActiveLobby()
                 break;
             case "home":
                 navigate("/");
                 break;
-            case "friends":
-                navigate("/friends");
+            case "notifications":
+                navigate("/notifications");
                 break;
             case "profile":
                 navigate("/profile");
@@ -57,17 +67,17 @@ export function NavbarMobile() {
                 }}
             >
                 <Tabs.List display="flex">
-                    <Tabs.Trigger value="shop" flex={1}>
-                        <TbShoppingBag style={{width: "25px", height: "auto"}}/>
+                    <Tabs.Trigger value="friends" flex={1}>
+                        <TbUsers style={{width: "25px", height: "auto"}}/>
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="library" flex={1}>
-                        <TbLibrary style={{width: "25px", height: "auto"}}/>
+                    <Tabs.Trigger value="lobby" flex={1}>
+                        <TbDeviceGamepad2 style={{width: "25px", height: "auto"}}/>
                     </Tabs.Trigger>
                     <Tabs.Trigger value="home" flex={1}>
                         <TbHome style={{width: "25px", height: "auto"}}/>
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="friends" flex={1}>
-                        <TbUsers style={{width: "25px", height: "auto"}}/>
+                    <Tabs.Trigger value="notifications" flex={1}>
+                        <TbBell style={{width: "25px", height: "auto"}}/>
                     </Tabs.Trigger>
                     <Tabs.Trigger value="profile" flex={1}>
                         <TbUserCircle style={{width: "25px", height: "auto"}}/>

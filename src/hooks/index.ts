@@ -25,6 +25,7 @@ export {
 export {
     useLobby,
     useOpenLobbies,
+    useActiveLobby,
     useLobbyMutations
 } from './useLobbies'
 

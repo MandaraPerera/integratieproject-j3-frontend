@@ -2,6 +2,7 @@ import {Box, Center, Heading, HStack, IconButton, useBreakpointValue} from "@cha
 import {TbBell, TbUsers} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
 import {ActiveLobbyIcon, ProfileIcon} from "@/components/navigation";
+import {Tooltip} from "@/components/ui";
 
 export function Navbar() {
     const iconSize = useBreakpointValue({base: "25px", sm: "25px", md: "30px"})
@@ -14,9 +15,11 @@ export function Navbar() {
             <HStack w={{base: "90%", md: "95%"}} maxW="900px" gap={0}>
                 <Box flex={1}>
                     <HStack display={{base: "none", md: "flex"}} gap={{base: 2, md: 3}} fontWeight="500">
-                        <IconButton variant="plain" size="lg" onClick={() => navigate("/friends")}>
-                            <TbUsers style={{width: iconSize, height: "auto"}}/>
-                        </IconButton>
+                        <Tooltip content="Friends" showArrow>
+                            <IconButton variant="plain" size="lg" onClick={() => navigate("/friends")}>
+                                <TbUsers style={{width: iconSize, height: "auto"}}/>
+                            </IconButton>
+                        </Tooltip>
                         <ActiveLobbyIcon/>
                     </HStack>
                 </Box>
@@ -26,9 +29,11 @@ export function Navbar() {
                 </Heading>
                 <Box flex={1}>
                     <HStack gap={{base: 0, md: 6}} justify="end" mr="-10px">
-                        <IconButton variant="plain" size="lg">
-                            <TbBell style={{width: iconSize, height: "auto"}}/>
-                        </IconButton>
+                        <Tooltip content="Notifications" showArrow>
+                            <IconButton variant="plain" size="lg">
+                                <TbBell style={{width: iconSize, height: "auto"}}/>
+                            </IconButton>
+                        </Tooltip>
                         <ProfileIcon iconSize={iconSize}/>
                     </HStack>
                 </Box>

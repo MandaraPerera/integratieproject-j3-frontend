@@ -2,6 +2,7 @@ import {IconButton, Menu} from "@chakra-ui/react";
 import {useContext} from "react";
 import {TbUserCircle} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
+import {Tooltip} from "@/components/ui";
 import {AuthContext} from "@/context";
 
 interface ProfileIconProps {
@@ -24,9 +25,11 @@ export function ProfileIcon({iconSize}: ProfileIconProps) {
     return (
         <Menu.Root variant="solid">
             <Menu.Trigger asChild>
-                <IconButton variant="plain" size="lg" display={{base: "none", md: "flex"}}>
-                    <TbUserCircle style={{width: iconSize, height: "auto"}}/>
-                </IconButton>
+                <Tooltip content="Profile" showArrow>
+                    <IconButton variant="plain" size="lg" display={{base: "none", md: "flex"}}>
+                        <TbUserCircle style={{width: iconSize, height: "auto"}}/>
+                    </IconButton>
+                </Tooltip>
             </Menu.Trigger>
             <Menu.Positioner>
                 <Menu.Content>

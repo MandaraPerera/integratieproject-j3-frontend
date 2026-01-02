@@ -31,6 +31,7 @@ export {
     createLobby,
     readLobby,
     readOpenLobbiesForGame,
+    readActiveLobby,
     updateJoinLobby,
     updateLeaveLobby,
     updateStartSession,

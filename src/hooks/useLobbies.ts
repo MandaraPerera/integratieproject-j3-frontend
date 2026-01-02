@@ -4,6 +4,7 @@ import {lobbyKeys} from "@/config";
 import type {ActiveLobbyResponse, AppError, CreateLobbyRequest, Lobby} from "@/model";
 import {
     createLobby,
+    readActiveLobby,
     readLobby,
     readOpenLobbiesForGame,
     updateCloseMatchmaking,
@@ -34,6 +35,16 @@ export function useOpenLobbies(gameId?: string) {
             if (!gameId) throw new Error("No gameId")
             return readOpenLobbiesForGame(gameId)
         },
+        refetchInterval: 1000 * 5,
+        refetchIntervalInBackground: false
+    })
+}
+
+export function useActiveLobby(enabled: boolean) {
+    return useQuery<string>({
+        enabled: enabled,
+        queryKey: lobbyKeys.active,
+        queryFn: readActiveLobby,
         refetchInterval: 1000 * 5,
         refetchIntervalInBackground: false
     })
