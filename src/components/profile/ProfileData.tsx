@@ -16,15 +16,15 @@ export function ProfileData({player}: ProfileDataProps) {
             </DataList.Item>
             <DataList.Item>
                 <DataList.ItemLabel>Birthdate</DataList.ItemLabel>
-                <DataList.ItemValue>{player.birthDate}</DataList.ItemValue>
+                <DataList.ItemValue>{player.birthDate ? player.birthDate : "None"}</DataList.ItemValue>
             </DataList.Item>
             <DataList.Item>
                 <DataList.ItemLabel>Country</DataList.ItemLabel>
-                <DataList.ItemValue>{formatCountry(player.country)}</DataList.ItemValue>
+                <DataList.ItemValue>{player.country ? formatCountry(player.country) : "None"}</DataList.ItemValue>
             </DataList.Item>
             <DataList.Item>
                 <DataList.ItemLabel>Gender</DataList.ItemLabel>
-                <DataList.ItemValue>{formatGender(player.gender)}</DataList.ItemValue>
+                <DataList.ItemValue>{player.gender ? formatGender(player.gender) : "None"}</DataList.ItemValue>
             </DataList.Item>
         </DataList.Root>
     )

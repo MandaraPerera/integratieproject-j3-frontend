@@ -2,8 +2,13 @@ import {Button, Text, VStack} from "@chakra-ui/react";
 import {useContext, useState} from "react";
 import {ProfileEditDialog} from "@/components/profile";
 import {AuthContext} from "@/context";
+import type {Player} from "@/model";
 
-export function ProfileUtil() {
+interface ProfileUtilProps {
+    player: Player
+}
+
+export function ProfileUtil({player}: ProfileUtilProps) {
     const {accountManagement, logout} = useContext(AuthContext)
     const [open, setOpen] = useState<boolean>(false)
 
@@ -28,7 +33,7 @@ export function ProfileUtil() {
                     Logout
                 </Button>
             </VStack>
-            <ProfileEditDialog open={open} setOpen={setOpen}/>
+            <ProfileEditDialog open={open} setOpen={setOpen} player={player}/>
         </>
     )
 }

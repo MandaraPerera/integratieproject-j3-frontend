@@ -26,7 +26,7 @@ export function Profile() {
                     <ProfileBanner player={player}/>
                     <ProfileData player={player}/>
                 </VStack>
-                <ProfileUtil/>
+                <ProfileUtil player={player}/>
             </HStack>
         </VStack>
     )
