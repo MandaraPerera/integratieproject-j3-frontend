@@ -1,13 +1,4 @@
-import {
-    Button,
-    Dialog,
-    Field,
-    Fieldset,
-    Portal,
-    Switch,
-    Text,
-    VStack
-} from "@chakra-ui/react";
+import {Button, Dialog, Field, Fieldset, Portal, Switch, Text, VStack} from "@chakra-ui/react";
 import {useEffect} from "react";
 import {Controller, useForm} from "react-hook-form";
 import {toaster} from "@/components/ui";
@@ -72,7 +63,8 @@ export function NotificationSettingsDialog({open, setOpen}: NotificationSettings
                                                 control={control}
                                                 name="turnNotificationInGame"
                                                 render={({field}) => (
-                                                    <Switch.Root colorPalette="purple" checked={field.value} onCheckedChange={(e) => field.onChange(e.checked)}>
+                                                    <Switch.Root colorPalette="purple" checked={field.value}
+                                                                 onCheckedChange={(e) => field.onChange(e.checked)}>
                                                         <Switch.HiddenInput/>
                                                         <Switch.Control><Switch.Thumb/></Switch.Control>
                                                     </Switch.Root>
@@ -86,7 +78,8 @@ export function NotificationSettingsDialog({open, setOpen}: NotificationSettings
                                                 control={control}
                                                 name="friendRequestNotificationInGame"
                                                 render={({field}) => (
-                                                    <Switch.Root colorPalette="purple" checked={field.value} onCheckedChange={(e) => field.onChange(e.checked)}>
+                                                    <Switch.Root colorPalette="purple" checked={field.value}
+                                                                 onCheckedChange={(e) => field.onChange(e.checked)}>
                                                         <Switch.HiddenInput/>
                                                         <Switch.Control><Switch.Thumb/></Switch.Control>
                                                     </Switch.Root>
@@ -100,7 +93,8 @@ export function NotificationSettingsDialog({open, setOpen}: NotificationSettings
                                                 control={control}
                                                 name="friendRequestNotificationEmail"
                                                 render={({field}) => (
-                                                    <Switch.Root colorPalette="purple" checked={field.value} onCheckedChange={(e) => field.onChange(e.checked)}>
+                                                    <Switch.Root colorPalette="purple" checked={field.value}
+                                                                 onCheckedChange={(e) => field.onChange(e.checked)}>
                                                         <Switch.HiddenInput/>
                                                         <Switch.Control><Switch.Thumb/></Switch.Control>
                                                     </Switch.Root>
