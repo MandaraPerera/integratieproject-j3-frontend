@@ -3,6 +3,7 @@ import {useContext, useState} from "react";
 import {ProfileEditDialog} from "@/components/profile";
 import {AuthContext} from "@/context";
 import type {Player} from "@/model";
+import {NotificationSettingsDialog} from "@/components/profile/NotificationSettingDIalog.tsx";
 
 interface ProfileUtilProps {
     player: Player
@@ -11,6 +12,8 @@ interface ProfileUtilProps {
 export function ProfileUtil({player}: ProfileUtilProps) {
     const {accountManagement, logout} = useContext(AuthContext)
     const [open, setOpen] = useState<boolean>(false)
+    const [openNotifications, setOpenNotifications] = useState<boolean>(false)
+
 
     return (
         <>
@@ -27,13 +30,18 @@ export function ProfileUtil({player}: ProfileUtilProps) {
                     Edit platform data
                 </Button>
                 <Text fontSize="sm">Birthdate, Country, Gender</Text>
-
+                <Button w="100%" rounded="full" colorPalette="purple" variant="surface"
+                        onClick={() => setOpenNotifications(true)}>
+                    Notification settings
+                </Button>
+                <Text fontSize="sm">In-Game, Email</Text>
                 <Button w="100%" rounded="full" mt={8} alignSelf="center" onClick={logout}
                         colorPalette="purple">
                     Logout
                 </Button>
             </VStack>
             <ProfileEditDialog open={open} setOpen={setOpen} player={player}/>
+            <NotificationSettingsDialog open={openNotifications} setOpen={setOpenNotifications}/>
         </>
     )
 }
