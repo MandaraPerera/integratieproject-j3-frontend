@@ -1,4 +1,5 @@
-import type {Game, Purchase} from "@/model";
+import {type CountryType, type Game, type Purchase} from "@/model";
+import type {GenderType} from "@/model/enum/gender.ts";
 
 export function formatTime(instant: string, now: number) {
     const date = new Date(instant)
@@ -32,4 +33,31 @@ export function formatPrice(item: Purchase | Game, locale = "nl-BE") {
         minimumFractionDigits: scale,
         maximumFractionDigits: scale
     }).format(amount)
+}
+
+export function formatDate(value: string, locale = undefined as string | undefined) {
+    // value must match YYYY-MM-DD
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+    if (!match) return null
+
+    const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+    if (!date) return value
+
+    return new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: 'long',
+        day: '2-digit',
+        timeZone: 'UTC'
+    }).format(date)
+}
+
+export function formatCountry(country: CountryType): string {
+    return country
+        .split("_")
+        .map(w => w.charAt(0) + w.slice(1).toLowerCase())
+        .join(" ");
+}
+
+export function formatGender(gender: GenderType): string {
+    return gender.charAt(0) + gender.slice(1).toLowerCase()
 }

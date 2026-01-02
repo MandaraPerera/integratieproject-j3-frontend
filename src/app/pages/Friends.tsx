@@ -9,10 +9,8 @@ export function Friends() {
     const {user, login, isInitialised} = useContext(AuthContext)
 
     useEffect(() => {
-        if (isInitialised) {
-            if (!user) {
-                return login()
-            }
+        if (isInitialised && !user) {
+            return login()
         }
     }, [isInitialised, login, user]);
 

@@ -18,6 +18,11 @@ export async function readLobby(lobbyId: string): Promise<Lobby> {
     return response.data
 }
 
+export async function readActiveLobby(): Promise<string> {
+    const response = await api.get(`${BASE_URL}/active`)
+    return response.data
+}
+
 export async function updateJoinLobby(lobbyId: string): Promise<Lobby> {
     const response = await api.post(`${BASE_URL}/${lobbyId}/join`)
     return response.data

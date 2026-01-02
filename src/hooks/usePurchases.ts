@@ -30,7 +30,7 @@ export function usePurchaseMutations() {
                 return
             }
 
-            toaster.create({type: "error", title: "Request failed"})
+            toaster.create({type: "error", title: "Failed to place order"})
         }
     })
 
@@ -75,5 +75,5 @@ function completeCancelOnError(err: AppError) {
         return
     }
 
-    toaster.create({type: "error", title: "Request failed"})
+    toaster.create({type: "error", title: "Failed to update purchase"})
 }

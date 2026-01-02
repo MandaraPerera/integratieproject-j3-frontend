@@ -25,8 +25,15 @@ export {
 export {
     useLobby,
     useOpenLobbies,
+    useActiveLobby,
     useLobbyMutations
 } from './useLobbies'
+
+export {
+    usePlayer,
+    useOtherPlayer,
+    usePlayerMutations
+} from './usePlayers'
 
 export {
     usePurchase,

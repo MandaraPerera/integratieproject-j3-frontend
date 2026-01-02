@@ -1,5 +1,6 @@
-import type {RoleType} from "@/model/enum/role.ts";
+import type {RoleType} from "@/model";
 
+// keycloak user
 export type User = {
     id: string
     name: string

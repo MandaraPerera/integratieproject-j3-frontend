@@ -35,7 +35,7 @@ export function useLibraryMutations() {
             await queryClient.invalidateQueries({queryKey: favouriteKeys.all, exact: true});
             await queryClient.invalidateQueries({queryKey: favouriteKeys.detail(gameId)});
         },
-        onError: () => toaster.create({type: "error", title: "Request failed"}),
+        onError: () => toaster.create({type: "error", title: "Failed to add to favourites"}),
     });
 
     const removeFromFavourite = useMutation<boolean, AppError, string>({
@@ -44,7 +44,7 @@ export function useLibraryMutations() {
             await queryClient.invalidateQueries({queryKey: favouriteKeys.all, exact: true});
             await queryClient.invalidateQueries({queryKey: favouriteKeys.detail(gameId)});
         },
-        onError: () => toaster.create({type: "error", title: "Request failed"}),
+        onError: () => toaster.create({type: "error", title: "Failed to remove from favourites"}),
     });
 
     return {

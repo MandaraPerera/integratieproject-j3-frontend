@@ -31,12 +31,19 @@ export {
     createLobby,
     readLobby,
     readOpenLobbiesForGame,
+    readActiveLobby,
     updateJoinLobby,
     updateLeaveLobby,
     updateStartSession,
     updateOpenMatchmaking,
     updateCloseMatchmaking
 } from './lobby'
+
+export {
+    readPlayer,
+    readOtherPlayer,
+    updatePlayer
+} from './player'
 
 export {
     createPurchase,

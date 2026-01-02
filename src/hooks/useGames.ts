@@ -27,9 +27,7 @@ export function useFavouriteGames(loggedIn: boolean) {
     return useQuery<string[], AppError>({
         enabled: loggedIn,
         queryKey: favouriteKeys.all,
-        queryFn: async () => {
-            return await readFavouriteGames();
-        },
+        queryFn: readFavouriteGames,
         staleTime: 1000 * 60 * 5,
     });
 }

@@ -15,10 +15,8 @@ export function Game() {
     const {addLobby: {mutate: addLobby, isPending}} = useLobbyMutations();
 
     useEffect(() => {
-        if (isInitialised) {
-            if (!user) {
-                return login()
-            }
+        if (isInitialised && !user) {
+            return login()
         }
     }, [isInitialised, login, user]);
 

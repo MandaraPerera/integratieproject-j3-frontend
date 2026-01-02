@@ -106,6 +106,10 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
         else return false
     }
 
+    function accountManagement() {
+        keycloak.accountManagement().then()
+    }
+
     return (
         <AuthContext.Provider
             value={{
@@ -113,7 +117,8 @@ export function AuthContextProvider({children}: AuthContextProviderProps) {
                 isAuthenticated,
                 user,
                 login,
-                logout
+                logout,
+                accountManagement
             }}
         >
             {children}
