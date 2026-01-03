@@ -28,9 +28,11 @@ export function LobbySessions({sessions, now}: LobbySessionsProps) {
                                 <Table.Row key={session.id}>
                                     <Table.Cell>{sessions.indexOf(session) + 1}</Table.Cell>
                                     <Table.Cell>
-                                        {session.winner
-                                            ? session.players.find(p => p.playerId === session.winner)?.username
-                                            : "Draw"}
+                                        {session.winner ?
+                                            session.winner == "AI" ?
+                                                "AI" :
+                                                session.players.find(p => p.playerId === session.winner)?.username :
+                                            "Draw"}
                                     </Table.Cell>
                                     <Table.Cell
                                         textAlign="end">{session.endedAt ? formatTimeAgo(session.endedAt, now) : ""}</Table.Cell>
