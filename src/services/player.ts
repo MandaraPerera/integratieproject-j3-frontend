@@ -1,6 +1,6 @@
+import type {NotificationSettings} from "@/hooks/useNotificationSettings.ts";
 import type {Player, UpdatePlayerProfileRequest} from "@/model";
 import {api} from "@/services/axios.ts";
-import type {NotificationSettings} from "@/hooks/useNotificationSettings.ts";
 
 const BASE_URL = '/players'
 
