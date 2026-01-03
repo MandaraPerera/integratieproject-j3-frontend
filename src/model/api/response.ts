@@ -17,3 +17,9 @@ export type GameSessionInProgressResponse = {
     winner: string | null,
     players: string[]
 }
+
+export type PlayerStatsResponse = {
+    gamesPlayed: number
+    gamesWon: number
+    gamesDrawn: number
+}

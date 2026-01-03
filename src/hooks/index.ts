@@ -32,6 +32,7 @@ export {
 export {
     usePlayer,
     useOtherPlayer,
+    usePlayerStats,
     usePlayerMutations
 } from './usePlayers'
 

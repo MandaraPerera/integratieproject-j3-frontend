@@ -35,6 +35,7 @@ export const favouriteKeys = {
 
 export const playerKeys = {
     all: ['players'] as const,
+    stats: ['players', 'stats'] as const,
     detail: (playerId: string) => ['players', playerId] as const
 }
 

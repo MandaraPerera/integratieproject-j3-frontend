@@ -9,8 +9,8 @@ import {useActiveLobby} from "@/hooks";
 export function ActiveLobbyIcon() {
     const navigate = useNavigate()
     const iconSize = useBreakpointValue({base: "25px", sm: "25px", md: "30px"})
-    const {isInitialised} = useContext(AuthContext)
-    const {data: lobbyId, isLoading, isError} = useActiveLobby(isInitialised)
+    const {isInitialised, user} = useContext(AuthContext)
+    const {data: lobbyId, isLoading, isError} = useActiveLobby(isInitialised && user != null)
 
     const handleToActiveLobby = () => {
         navigate(`/lobby/${lobbyId}`)
