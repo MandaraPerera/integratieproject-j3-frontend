@@ -7,8 +7,8 @@ import type { Notification } from "@/model/notification.ts"
 import {
     readMyNotifications,
     markNotificationAsRead,
-    deleteNotification
-} from "../services/notification.ts"
+    deleteNotification, sendPlatformNotification
+} from "@/services"
 
 export function useNotifications() {
     return useQuery<Notification[]>({
@@ -52,8 +52,25 @@ export function useNotificationMutations() {
             })
     })
 
+    const sendPlatform = useMutation<void, AppError, string>({
+        mutationFn: sendPlatformNotification,
+        onSuccess: () => {
+            toaster.create({
+                type: "success",
+                title: "Platform notification sent"
+            })
+        },
+        onError: () => {
+            toaster.create({
+                type: "error",
+                title: "Failed to send platform notification"
+            })
+        }
+    })
+
     return {
         markAsRead,
-        removeNotification
+        removeNotification,
+        sendPlatform
     }
 }

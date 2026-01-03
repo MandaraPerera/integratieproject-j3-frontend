@@ -16,3 +16,7 @@ export async function markNotificationAsRead(notificationId: string): Promise<vo
 export async function deleteNotification(notificationId: string): Promise<void> {
     await api.delete(`${BASE_URL}/${notificationId}`)
 }
+
+export async function sendPlatformNotification(message: string): Promise<void> {
+    await api.post(`${BASE_URL}/platform`, { message })
+}

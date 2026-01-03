@@ -58,40 +58,10 @@ export function NotificationSettingsDialog({open, setOpen}: NotificationSettings
                                 <Fieldset.Root w="100%">
                                     <VStack gap={6} align="stretch">
                                         <Field.Root display="flex" justifyContent="space-between" alignItems="center">
-                                            <Text fontSize="sm">Game Turn (In-game)</Text>
-                                            <Controller
-                                                control={control}
-                                                name="turnNotificationInGame"
-                                                render={({field}) => (
-                                                    <Switch.Root colorPalette="purple" checked={field.value}
-                                                                 onCheckedChange={(e) => field.onChange(e.checked)}>
-                                                        <Switch.HiddenInput/>
-                                                        <Switch.Control><Switch.Thumb/></Switch.Control>
-                                                    </Switch.Root>
-                                                )}
-                                            />
-                                        </Field.Root>
-
-                                        <Field.Root display="flex" justifyContent="space-between" alignItems="center">
                                             <Text fontSize="sm">Friend Requests (In-game)</Text>
                                             <Controller
                                                 control={control}
                                                 name="friendRequestNotificationInGame"
-                                                render={({field}) => (
-                                                    <Switch.Root colorPalette="purple" checked={field.value}
-                                                                 onCheckedChange={(e) => field.onChange(e.checked)}>
-                                                        <Switch.HiddenInput/>
-                                                        <Switch.Control><Switch.Thumb/></Switch.Control>
-                                                    </Switch.Root>
-                                                )}
-                                            />
-                                        </Field.Root>
-
-                                        <Field.Root display="flex" justifyContent="space-between" alignItems="center">
-                                            <Text fontSize="sm">Friend Requests (Email)</Text>
-                                            <Controller
-                                                control={control}
-                                                name="friendRequestNotificationEmail"
                                                 render={({field}) => (
                                                     <Switch.Root colorPalette="purple" checked={field.value}
                                                                  onCheckedChange={(e) => field.onChange(e.checked)}>

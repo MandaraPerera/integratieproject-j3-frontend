@@ -4,6 +4,8 @@ import {ProfileBanner, ProfileData, ProfileSkeleton, ProfileStats, ProfileUtil} 
 import {Error} from "@/components/util";
 import {AuthContext} from "@/context";
 import {usePlayer} from "@/hooks";
+import {PlatformNotificationForm} from "@/components/notification/PlatformNotificationForm.tsx";
+import type {RoleType} from "@/model";
 
 export function Profile() {
     const {user, login, isInitialised} = useContext(AuthContext)
@@ -25,6 +27,9 @@ export function Profile() {
                 <VStack>
                     <ProfileBanner player={player}/>
                     <ProfileData player={player}/>
+                    {user.roles.includes("moderator" as RoleType) && (
+                        <PlatformNotificationForm/>
+                    )}
                 </VStack>
                 <ProfileUtil player={player}/>
             </HStack>
