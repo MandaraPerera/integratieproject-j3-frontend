@@ -61,3 +61,8 @@ export function formatCountry(country: CountryType): string {
 export function formatGender(gender: GenderType): string {
     return gender.charAt(0) + gender.slice(1).toLowerCase()
 }
+
+export function formatPercentage(a: number, b: number): string {
+    const percentage = (b === 0 ? 0 : (a / b) * 100)
+    return `${percentage.toFixed(1)}%`
+}

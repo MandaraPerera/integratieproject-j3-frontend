@@ -67,6 +67,7 @@ export const system = createSystem(defaultConfig, {
                     lobbyCard: {value: "colors.white"},
                 },
                 border: {
+                    default: {value: "colors.gray.800"},
                     navbar: {value: "colors.orange.400"},
                     gameCard: {value: "colors.white"},
                     lobbyCard: {value: "colors.yellow.400"},

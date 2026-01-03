@@ -42,6 +42,7 @@ export {
 export {
     readPlayer,
     readOtherPlayer,
+    readPlayerStats,
     updatePlayer
 } from './player'
 
