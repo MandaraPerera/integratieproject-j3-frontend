@@ -37,3 +37,8 @@ export const playerKeys = {
     all: ['players'] as const,
     detail: (playerId: string) => ['players', playerId] as const
 }
+
+export const notificationKeys = {
+    all: ["notifications"] as const,
+    detail: () => [...notificationKeys.all, "me"] as const,
+}

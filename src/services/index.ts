@@ -51,3 +51,10 @@ export {
     updateCompletePurchase,
     updateCancelPurchase
 } from './purchase'
+
+export {
+    readMyNotifications,
+    markNotificationAsRead,
+    deleteNotification,
+    sendPlatformNotification
+} from './notification.ts'
