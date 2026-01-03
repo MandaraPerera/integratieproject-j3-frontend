@@ -1,7 +1,8 @@
 import {Box, Center, Heading, HStack, IconButton, useBreakpointValue} from "@chakra-ui/react";
-import {TbBell, TbUsers} from "react-icons/tb";
+import {TbUsers} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
 import {ActiveLobbyIcon, ProfileIcon} from "@/components/navigation";
+import {NotificationDropdown} from "@/components/notification/NotificationDropDown.tsx";
 import {Tooltip} from "@/components/ui";
 
 export function Navbar() {
@@ -30,9 +31,7 @@ export function Navbar() {
                 <Box flex={1}>
                     <HStack gap={{base: 0, md: 6}} justify="end" mr="-10px">
                         <Tooltip content="Notifications" showArrow>
-                            <IconButton variant="plain" size="lg">
-                                <TbBell style={{width: iconSize, height: "auto"}}/>
-                            </IconButton>
+                            <NotificationDropdown iconSize={iconSize}/>
                         </Tooltip>
                         <ProfileIcon iconSize={iconSize}/>
                     </HStack>

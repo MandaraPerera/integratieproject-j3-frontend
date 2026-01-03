@@ -30,18 +30,26 @@ export function ProfileUtil({player}: ProfileUtilProps) {
                     Edit platform data
                 </Button>
                 <Text fontSize="sm">Birthdate, Country, Gender</Text>
-                <Button w="100%" rounded="full" colorPalette="purple" variant="surface"
-                        onClick={() => setOpenNotifications(true)}>
+                <Button
+                    w="100%"
+                    rounded="full"
+                    colorPalette="purple"
+                    variant="surface"
+                    onClick={() => setOpenNotifications(true)}
+                >
                     Notification settings
                 </Button>
-                <Text fontSize="sm">In-Game, Email</Text>
+                <Text fontSize="sm">In-game, Email</Text>
                 <Button w="100%" rounded="full" mt={8} alignSelf="center" onClick={logout}
                         colorPalette="purple">
                     Logout
                 </Button>
             </VStack>
             <ProfileEditDialog open={open} setOpen={setOpen} player={player}/>
-            <NotificationSettingsDialog open={openNotifications} setOpen={setOpenNotifications}/>
+            <NotificationSettingsDialog
+                open={openNotifications}
+                setOpen={setOpenNotifications}
+            />
         </>
     )
 }
