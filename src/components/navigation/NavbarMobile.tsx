@@ -20,8 +20,8 @@ function tabFromPath(pathname: string) {
 export function NavbarMobile() {
     const navigate = useNavigate()
     const {pathname} = useLocation()
-    const {isInitialised} = useContext(AuthContext)
-    const {data: lobbyId} = useActiveLobby(isInitialised)
+    const {isInitialised, user} = useContext(AuthContext)
+    const {data: lobbyId} = useActiveLobby(isInitialised && user != null)
 
     const handleToActiveLobby = () => {
         if (!lobbyId) return

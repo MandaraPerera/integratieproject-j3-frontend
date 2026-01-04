@@ -1,17 +1,14 @@
 // hooks/useNotifications.ts
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { toaster } from "@/components/ui"
-import { notificationKeys } from "@/config"
-import type { AppError } from "@/model"
-import type { Notification } from "@/model/notification.ts"
-import {
-    readMyNotifications,
-    markNotificationAsRead,
-    deleteNotification, sendPlatformNotification
-} from "@/services"
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query"
+import {toaster} from "@/components/ui"
+import {notificationKeys} from "@/config"
+import type {AppError} from "@/model"
+import type {Notification} from "@/model/notification.ts"
+import {deleteNotification, markNotificationAsRead, readMyNotifications, sendPlatformNotification} from "@/services"
 
-export function useNotifications() {
+export function useNotifications(enabled: boolean) {
     return useQuery<Notification[]>({
+        enabled: enabled,
         queryKey: notificationKeys.detail(),
         queryFn: readMyNotifications,
         refetchInterval: 1000 * 5,

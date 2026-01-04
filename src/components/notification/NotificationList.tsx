@@ -1,9 +1,12 @@
 import {Spinner, Text, VStack} from "@chakra-ui/react"
-import {useNotifications, useNotificationMutations} from "@/hooks/useNotification.ts"
+import {useContext} from "react";
+import {AuthContext} from "@/context";
+import {useNotificationMutations, useNotifications} from "@/hooks/useNotification.ts"
 import {NotificationItem} from "../notification/NotificationItem.tsx"
 
 export function NotificationList() {
-    const {data: notifications, isLoading, isError} = useNotifications()
+    const {user, isInitialised} = useContext(AuthContext)
+    const {data: notifications, isLoading, isError} = useNotifications(isInitialised && user != null)
     const {markAsRead, removeNotification} = useNotificationMutations()
 
     if (isLoading) {
