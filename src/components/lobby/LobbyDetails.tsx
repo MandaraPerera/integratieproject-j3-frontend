@@ -1,5 +1,4 @@
 import {Button, Heading, Text, VStack} from "@chakra-ui/react";
-import {toaster} from "@/components/ui";
 import {useLobbyMutations} from "@/hooks";
 import type {Lobby} from "@/model";
 import {formatTime} from "@/utils";
@@ -8,9 +7,10 @@ interface LobbyDetailsProps {
     lobby: Lobby
     refetch: () => void
     now: number
+    isHost?: boolean
 }
 
-export function LobbyDetails({lobby, refetch, now}: LobbyDetailsProps) {
+export function LobbyDetails({lobby, refetch, now, isHost}: LobbyDetailsProps) {
     const {
         openMatchmaking: {mutate: openMatchmaking, isPending: isPendingOpenMM},
         closeMatchmaking: {mutate: closeMatchmaking, isPending: isPendingCloseMM}
@@ -21,23 +21,11 @@ export function LobbyDetails({lobby, refetch, now}: LobbyDetailsProps) {
 
         if (lobby.isMatchmakingOpen) {
             closeMatchmaking(lobby.id, {
-                onSuccess: () => refetch(),
-                onError: () => {
-                    toaster.create({
-                        type: "error",
-                        title: "Failed to open matchmaking"
-                    })
-                }
+                onSuccess: () => refetch()
             })
         } else {
             openMatchmaking(lobby.id, {
-                onSuccess: () => refetch(),
-                onError: () => {
-                    toaster.create({
-                        type: "error",
-                        title: "Failed to close matchmaking"
-                    })
-                }
+                onSuccess: () => refetch()
             })
         }
     }
@@ -50,7 +38,8 @@ export function LobbyDetails({lobby, refetch, now}: LobbyDetailsProps) {
                 <Text px={2}>{lobby.game.description}</Text>
                 <Text mt={8}>Lobby started at {formatTime(lobby.startedAt, now)}</Text>
                 <Button onClick={handleToggleMatchmaking} loading={isPendingOpenMM || isPendingCloseMM}
-                        w="100%" bg="bg.lobbyDetailsButton" color="revert" rounded="lg"
+                        display={isHost ? "inline-flex" : "none"} w="100%"
+                        bg="bg.lobbyDetailsButton" color="revert" rounded="lg"
                 >
                     {lobby.isMatchmakingOpen ? "Close" : "Open"} Matchmaking
                 </Button>

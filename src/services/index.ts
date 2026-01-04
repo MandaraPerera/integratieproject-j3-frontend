@@ -24,7 +24,8 @@ export {
     readIsPurchased,
     updateAddToFavourite,
     updateRemoveFromFavourite,
-    readFavouriteGames
+    readFavouriteGames,
+    readPurchasedGames
 } from './library'
 
 export {

@@ -2,7 +2,7 @@ import {createSystem, defaultConfig} from "@chakra-ui/react";
 
 export const system = createSystem(defaultConfig, {
     globalCss: {
-        "body": {
+        "html": {
             background: "hsl(50, 94%, 94%)",
             color: "hsl(240, 13%, 22%)"
         }

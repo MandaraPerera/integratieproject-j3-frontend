@@ -9,6 +9,6 @@ export async function readGame(id: string): Promise<Game> {
 }
 
 export async function readGames(): Promise<GamePreviewResponse[]> {
-    const response = await api.get(`${BASE_URL}/active`)
+    const response = await api.get(`${BASE_URL}`)
     return response.data
 }

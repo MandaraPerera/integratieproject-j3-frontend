@@ -1,5 +1,4 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {toaster} from "@/components/ui";
 import {lobbyKeys} from "@/config";
 import type {ActiveLobbyResponse, AppError, CreateLobbyRequest, Lobby} from "@/model";
 import {
@@ -13,6 +12,7 @@ import {
     updateOpenMatchmaking,
     updateStartSession
 } from "@/services";
+import {lobbyError} from "@/utils";
 
 export function useLobby(lobbyId?: string, pollingEnabled = true) {
     return useQuery<Lobby>({
@@ -59,7 +59,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.game(request.gameId)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to create lobby"})
+        onError: (err) => lobbyError(err, "Failed to create lobby")
 
     })
 
@@ -69,8 +69,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to join lobby"})
-
+        onError: (err) => lobbyError(err, "Failed to join lobby")
     })
 
     const leaveLobby = useMutation<Lobby, AppError, string>({
@@ -79,7 +78,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to leave lobby"})
+        onError: (err) => lobbyError(err, "Failed to leave lobby")
 
     })
 
@@ -89,7 +88,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to start session"})
+        onError: (err) => lobbyError(err, "Failed to start session")
     })
 
     const openMatchmaking = useMutation<Lobby, AppError, string>({
@@ -98,7 +97,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to open matchmaking"})
+        onError: (err) => lobbyError(err, "Failed to open matchmaking")
     })
 
     const closeMatchmaking = useMutation<Lobby, AppError, string>({
@@ -107,7 +106,7 @@ export function useLobbyMutations() {
             await queryClient.invalidateQueries({queryKey: lobbyKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: lobbyKeys.detail(response.id)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to close matchmaking"})
+        onError: (err) => lobbyError(err, "Failed to cloes matchmaking")
     })
 
     return {

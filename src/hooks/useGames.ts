@@ -1,7 +1,7 @@
 import {useQuery} from "@tanstack/react-query";
-import {favouriteKeys, gameKeys} from "@/config";
+import {favouriteKeys, gameKeys, purchaseKeys} from "@/config";
 import type {AppError, Game, GamePreviewResponse} from "@/model";
-import {readFavouriteGames, readGame, readGames} from "@/services";
+import {readFavouriteGames, readGame, readGames, readPurchasedGames} from "@/services";
 
 export function useGame(gameId?: string) {
     return useQuery<Game>({
@@ -28,6 +28,15 @@ export function useFavouriteGames(loggedIn: boolean) {
         enabled: loggedIn,
         queryKey: favouriteKeys.all,
         queryFn: readFavouriteGames,
+        staleTime: 1000 * 60 * 5,
+    });
+}
+
+export function usePurchasedGames(loggedIn: boolean) {
+    return useQuery<string[], AppError>({
+        enabled: loggedIn,
+        queryKey: purchaseKeys.all,
+        queryFn: readPurchasedGames,
         staleTime: 1000 * 60 * 5,
     });
 }

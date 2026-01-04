@@ -1,7 +1,6 @@
 import {VStack} from "@chakra-ui/react";
 import {useNavigate} from "react-router-dom";
 import {LobbyCard, NoLobbiesState} from "@/components/lobby";
-import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {useLobbyMutations, useOpenLobbies} from "@/hooks";
 
@@ -16,15 +15,7 @@ export function ActiveLobbies({gameId}: ActiveLobbiesProps) {
 
     const handleJoin = (lobbyId: string) => {
         joinLobby(lobbyId, {
-            onSuccess: () => {
-                navigate('/lobby/' + lobbyId)
-            },
-            onError: () => {
-                toaster.create({
-                    type: "error",
-                    title: "Failed to join lobby"
-                })
-            }
+            onSuccess: () => navigate('/lobby/' + lobbyId)
         })
     }
 
