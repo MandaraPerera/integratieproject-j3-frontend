@@ -1,8 +1,8 @@
 import {Container} from "@chakra-ui/react";
 import type {ReactNode} from "react";
+import {Chat} from "@/components/chat";
 import {Navbar, NavbarMobile} from "@/components/navigation";
 import {Toaster} from "@/components/ui";
-import {Chat} from "@/components/chat";
 
 interface GeneralLayoutProps {
     children: ReactNode

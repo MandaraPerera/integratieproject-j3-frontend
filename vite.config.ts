@@ -50,7 +50,8 @@ function sitemapPlugin(): Plugin {
         configureServer(server) {
             server.middlewares.use('/sitemap.xml', (req, res, next) => {
                 if (req.method === 'GET') {
-                    const protocol = req.headers['x-forwarded-proto'] || (req.socket as any).encrypted ? 'https' : 'http';
+                    const socket = req.socket as { encrypted?: boolean } | undefined;
+                    const protocol = req.headers['x-forwarded-proto'] || socket?.encrypted ? 'https' : 'http';
                     const host = req.headers.host || 'localhost:5173';
                     const baseUrl = `${protocol}://${host}`;
                     const xml = generateSitemapXml(baseUrl);
@@ -64,7 +65,8 @@ function sitemapPlugin(): Plugin {
         configurePreviewServer(server) {
             server.middlewares.use('/sitemap.xml', (req, res, next) => {
                 if (req.method === 'GET') {
-                    const protocol = req.headers['x-forwarded-proto'] || (req.socket as any).encrypted ? 'https' : 'http';
+                    const socket = req.socket as { encrypted?: boolean } | undefined;
+                    const protocol = req.headers['x-forwarded-proto'] || socket?.encrypted ? 'https' : 'http';
                     const host = req.headers.host || 'localhost:4173';
                     const baseUrl = `${protocol}://${host}`;
                     const xml = generateSitemapXml(baseUrl);

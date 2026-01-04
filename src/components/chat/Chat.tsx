@@ -1,9 +1,9 @@
 import {Box, IconButton, Portal} from "@chakra-ui/react";
 import {useState} from "react";
-import {useLocation, useParams} from "react-router-dom";
-import {ChatBox} from "./ChatBox";
 import {MdChat} from "react-icons/md";
+import {useLocation, useParams} from "react-router-dom";
 import {useGame} from "@/hooks";
+import {ChatBox} from "./ChatBox";
 
 export function Chat() {
     const [isOpen, setIsOpen] = useState(false);

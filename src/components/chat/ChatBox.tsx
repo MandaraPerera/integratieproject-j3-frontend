@@ -8,9 +8,10 @@ import {
 } from "@chakra-ui/react";
 import {useState, useRef, useEffect} from "react";
 import {MdClose, MdSend} from "react-icons/md";
-import {sendChatMessage} from "@/services/chat";
+import type {AppError} from "@/model";
 import type {ChatMessage} from "@/model/chat";
 import {toaster} from "@/components/ui";
+import {sendChatMessage} from "@/services/chat";
 
 interface ChatBoxProps {
     isOpen: boolean;
@@ -63,13 +64,16 @@ export function ChatBox({onClose, gameName, pageUrl}: ChatBoxProps) {
             };
 
             setMessages([...newMessages, assistantMessage]);
-        } catch (error: any) {
+        } catch (error: unknown) {
             let errorMessage = "Unknown error";
             
-            if (error?.kind === "api") {
-                errorMessage = error.message || `Server error: ${error.code || "Unknown"}`;
-            } else if (error?.kind === "network") {
-                errorMessage = "Network error. Please check your connection.";
+            if (error && typeof error === "object" && "kind" in error) {
+                const appError = error as AppError;
+                if (appError.kind === "api") {
+                    errorMessage = appError.message || `Server error: ${appError.code || "Unknown"}`;
+                } else if (appError.kind === "network") {
+                    errorMessage = appError.message;
+                }
             } else if (error instanceof Error) {
                 errorMessage = error.message;
             }
