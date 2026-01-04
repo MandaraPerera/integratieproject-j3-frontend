@@ -10,7 +10,8 @@ export type {
 export type {
     GamePreviewResponse,
     ActiveLobbyResponse,
-    GameSessionInProgressResponse
+    GameSessionInProgressResponse,
+    PlayerStatsResponse
 } from './api/response'
 
 export {Country, type CountryType, COUNTRY_OPTIONS} from './enum/country'

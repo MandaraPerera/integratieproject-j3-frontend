@@ -42,6 +42,7 @@ export {
 export {
     readPlayer,
     readOtherPlayer,
+    readPlayerStats,
     updatePlayer
 } from './player'
 
@@ -51,6 +52,13 @@ export {
     updateCompletePurchase,
     updateCancelPurchase
 } from './purchase'
+
+export {
+    readMyNotifications,
+    markNotificationAsRead,
+    deleteNotification,
+    sendPlatformNotification
+} from './notification.ts'
 
 export {ingestSitemap} from './sitemap'
 

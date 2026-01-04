@@ -1,8 +1,8 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {toaster} from "@/components/ui";
 import {playerKeys} from "@/config";
-import type {AppError, Player, UpdatePlayerProfileRequest} from "@/model";
-import {readOtherPlayer, readPlayer, updatePlayer} from "@/services";
+import type {AppError, Player, PlayerStatsResponse, UpdatePlayerProfileRequest} from "@/model";
+import {readOtherPlayer, readPlayer, readPlayerStats, updatePlayer} from "@/services";
 
 export function usePlayer(enabled: boolean) {
     return useQuery<Player>({
@@ -20,6 +20,14 @@ export function useOtherPlayer(playerId: string) {
             if (!playerId) throw new Error("No playerId")
             return readOtherPlayer(playerId)
         }
+    })
+}
+
+export function usePlayerStats(enabled: boolean) {
+    return useQuery<PlayerStatsResponse>({
+        enabled: enabled,
+        queryKey: playerKeys.stats,
+        queryFn: readPlayerStats
     })
 }
 
