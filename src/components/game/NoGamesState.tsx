@@ -1,7 +1,35 @@
 import {EmptyState, VStack} from "@chakra-ui/react";
 import {TbDeviceGamepad} from "react-icons/tb";
 
-export function NoGamesState() {
+interface NoGamesStateProps {
+    filter: "all" | "favourites" | "purchased"
+}
+
+export function NoGamesState({filter}: NoGamesStateProps) {
+    const title = () => {
+        switch (filter) {
+            case "favourites":
+                return "No favourite games"
+            case "purchased":
+                return "No purchased games"
+            case "all":
+            default:
+                return "No games available"
+        }
+    }
+
+    const description = () => {
+        switch (filter) {
+            case "favourites":
+                return "No favourite games"
+            case "purchased":
+                return "No purchased games"
+            case "all":
+            default:
+                return "There are no games ready to be played right now. Check back later!"
+        }
+    }
+
     return (
         <EmptyState.Root size="lg">
             <EmptyState.Content>
@@ -9,10 +37,8 @@ export function NoGamesState() {
                     <TbDeviceGamepad/>
                 </EmptyState.Indicator>
                 <VStack textAlign="center">
-                    <EmptyState.Title>No games available</EmptyState.Title>
-                    <EmptyState.Description>
-                        There are no games ready to be played right now. Check back later!
-                    </EmptyState.Description>
+                    <EmptyState.Title>{title()}</EmptyState.Title>
+                    <EmptyState.Description>{description()}</EmptyState.Description>
                 </VStack>
             </EmptyState.Content>
         </EmptyState.Root>

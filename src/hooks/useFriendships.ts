@@ -1,5 +1,4 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {toaster} from "@/components/ui";
 import {friendshipKeys} from "@/config";
 import type {AppError, Friendship, SendFriendRequestRequest} from "@/model";
 import {
@@ -11,6 +10,7 @@ import {
     readSentFriendships,
     updateAcceptFriendship
 } from "@/services";
+import {friendshipError} from "@/utils";
 
 export function useFriendship(friendshipId?: string) {
     return useQuery<Friendship>({
@@ -59,19 +59,7 @@ export function useFriendshipMutations() {
             await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: friendshipKeys.detail(request.username)})
         },
-        onError: (err) => {
-            if (err.kind === "api" && err.status === 409 && err.code === "PLAYER_USERNAME_NOT_FOUND") {
-                toaster.create({type: "error", title: "Player not found"})
-                return
-            }
-
-            if (err.kind === "api" && err.status === 409 && err.code === "FRIENDSHIP_EXISTS") {
-                toaster.create({type: "error", title: "Player already added"})
-                return
-            }
-
-            toaster.create({type: "error", title: "Failed to send friend request"})
-        }
+        onError: (err) => friendshipError(err, "Failed to send friend request")
     })
 
     const acceptFriendRequest = useMutation<Friendship, AppError, string>({
@@ -80,7 +68,7 @@ export function useFriendshipMutations() {
             await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             await queryClient.invalidateQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to accept friend request"})
+        onError: (err) => friendshipError(err, "Failed to accept friend request")
     })
 
     const removeFriendship = useMutation<void, AppError, string>({
@@ -89,7 +77,7 @@ export function useFriendshipMutations() {
             await queryClient.invalidateQueries({queryKey: friendshipKeys.all, exact: true})
             queryClient.removeQueries({queryKey: friendshipKeys.detail(friendshipId)})
         },
-        onError: () => toaster.create({type: "error", title: "Failed to remove friendship"})
+        onError: (err) => friendshipError(err, "Failed to remove friend request")
     })
 
     return {

@@ -2,7 +2,6 @@ import {Button, Skeleton} from "@chakra-ui/react";
 import {useContext, useState} from "react";
 import {TbExclamationCircle, TbShoppingBag, TbShoppingBagCheck} from "react-icons/tb";
 import {PurchaseDialog} from "@/components/game";
-import {toaster} from "@/components/ui";
 import {AuthContext} from "@/context";
 import {usePurchased, usePurchaseMutations} from "@/hooks";
 import type {Game, Purchase} from "@/model";
@@ -21,16 +20,12 @@ export function PurchaseButton({game}: PurchaseButtonProps) {
 
     const handlePurchase = () => {
         if (!game || !user || !isInitialised || isPurchased === undefined) return;
-        if (!isPurchased) {
-            addPurchase({gameId: game.id}, {
-                onSuccess: (purchase) => {
-                    setPurchase(purchase)
-                    setOpen(true)
-                }
-            })
-        } else {
-            toaster.create({type: "warning", title: "Game already in library"})
-        }
+        addPurchase({gameId: game.id}, {
+            onSuccess: (purchase) => {
+                setPurchase(purchase)
+                setOpen(true)
+            }
+        })
     }
 
     if (isLoading || !isInitialised) return <Skeleton flex={1} h="40px"/>

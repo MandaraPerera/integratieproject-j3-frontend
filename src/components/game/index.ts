@@ -1,6 +1,7 @@
 export {ActiveLobbies} from './ActiveLobbies'
 export {FavouriteButton} from './FavouriteButton'
 export {GameDetails} from './GameDetails'
+export {GamesSkeleton} from './GamesSkeleton'
 export {NoGamesState} from './NoGamesState'
 export {PurchaseButton} from './PurchaseButton'
 export {PurchaseDialog} from './PurchaseDialog'

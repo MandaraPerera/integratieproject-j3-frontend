@@ -3,7 +3,6 @@ import {useQueryClient} from "@tanstack/react-query";
 import {useContext, useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {LobbyDetails, LobbyPlayers, LobbySessions} from "@/components/lobby";
-import {toaster} from "@/components/ui";
 import {Error, Loading, ProtectedRoute} from "@/components/util";
 import {lobbyKeys} from "@/config";
 import {AuthContext} from "@/context";
@@ -23,6 +22,8 @@ export function Lobby() {
         leaveLobby: {mutate: leaveLobby, isPending: isPendingLeave},
         startSession: {mutate: startSession, isPending: isPendingStartSession},
     } = useLobbyMutations()
+
+    const isHost = lobby?.players.some(p => p.playerId === user?.id && p.isHost)
 
     useEffect(() => {
         if (!lobby || !user) return
@@ -46,30 +47,14 @@ export function Lobby() {
         await queryClient.cancelQueries({queryKey: lobbyKeys.detail(lobby.id)})
 
         leaveLobby(lobby.id, {
-            onSuccess: () => {
-                navigate('/')
-            },
-            onError: () => {
-                toaster.create({
-                    type: "error",
-                    title: "Failed to leave lobby"
-                })
-                setPollingEnabled(true)
-            }
+            onSuccess: () => navigate('/'),
+            onError: () => setPollingEnabled(true)
         })
     }
 
     const handleStartSession = async () => {
         if (!lobby) return
-
-        startSession(lobby.id, {
-            onError: () => {
-                toaster.create({
-                    type: "error",
-                    title: "Failed to start session"
-                })
-            }
-        })
+        startSession(lobby.id)
     }
 
     if (isLoading) return <Loading text="Loading lobby"/>
@@ -88,9 +73,10 @@ export function Lobby() {
                         <LobbySessions sessions={lobby.sessions} now={now}/>
                     </VStack>
                     <VStack flex={1}>
-                        <LobbyDetails lobby={lobby} refetch={refetch} now={now}/>
+                        <LobbyDetails lobby={lobby} refetch={refetch} now={now} isHost={isHost}/>
                         <Button onClick={handleStartSession} loading={isPendingStartSession}
-                                w="100%" bg="bg.lobbyButton" fontSize="lg" fontWeight="700" py={6} rounded="2xl">
+                                display={isHost ? "inline-flex" : "none"} w="100%" bg="bg.lobbyButton"
+                                fontSize="lg" fontWeight="700" py={6} rounded="2xl" verticalAlign="center">
                             START SESSION
                         </Button>
                         <Button onClick={handleLeave} loading={isPendingLeave}

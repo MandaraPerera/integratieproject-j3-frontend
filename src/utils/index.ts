@@ -1,4 +1,7 @@
-export {filterFriends} from './filterFriends'
+export {
+    filterFriends
+} from './filterFriends'
+
 export {
     formatTime,
     formatTimeAgo,
@@ -8,3 +11,10 @@ export {
     formatGender,
     formatPercentage
 } from './format'
+
+export {
+    lobbyError,
+    purchaseError,
+    friendshipError,
+    libraryError
+} from './handleApiError'

@@ -17,6 +17,11 @@ export async function readFavouriteGames(): Promise<string[]> {
     return res.data;
 }
 
+export async function readPurchasedGames(): Promise<string[]> {
+    const res = await api.get<string[]>(`${BASE_URL}/me/purchased`);
+    return res.data;
+}
+
 export async function updateAddToFavourite(gameId: string): Promise<boolean> {
     const res = await api.post<boolean>(`${BASE_URL}/me/favorites/${gameId}`);
     return res.data;

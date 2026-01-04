@@ -2,7 +2,6 @@ import {Box, HStack, VStack} from "@chakra-ui/react";
 import {useContext, useEffect} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {ActiveLobbies, GameDetails} from "@/components/game";
-import {toaster} from "@/components/ui";
 import {Error, Loading} from "@/components/util";
 import {AuthContext} from "@/context";
 import {useGame, useLobbyMutations} from "@/hooks";
@@ -27,12 +26,6 @@ export function Game() {
         addLobby({gameId: game.id}, {
             onSuccess: (lobby) => {
                 navigate('/lobby/' + lobby.id)
-            },
-            onError: () => {
-                toaster.create({
-                    type: "error",
-                    title: "Failed to create a lobby"
-                })
             }
         })
     }

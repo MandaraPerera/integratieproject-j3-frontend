@@ -1,8 +1,8 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {toaster} from "@/components/ui";
 import {favouriteKeys, purchaseKeys} from "@/config";
 import type {AppError} from "@/model";
 import {readIsFavourite, readIsPurchased, updateAddToFavourite, updateRemoveFromFavourite} from "@/services";
+import {libraryError} from "@/utils";
 
 export function useFavourite(isInitialised: boolean, gameId?: string) {
     return useQuery<boolean, AppError>({
@@ -35,7 +35,7 @@ export function useLibraryMutations() {
             await queryClient.invalidateQueries({queryKey: favouriteKeys.all, exact: true});
             await queryClient.invalidateQueries({queryKey: favouriteKeys.detail(gameId)});
         },
-        onError: () => toaster.create({type: "error", title: "Failed to add to favourites"}),
+        onError: (err) => libraryError(err, "Failed to add to favourites"),
     });
 
     const removeFromFavourite = useMutation<boolean, AppError, string>({
@@ -44,7 +44,7 @@ export function useLibraryMutations() {
             await queryClient.invalidateQueries({queryKey: favouriteKeys.all, exact: true});
             await queryClient.invalidateQueries({queryKey: favouriteKeys.detail(gameId)});
         },
-        onError: () => toaster.create({type: "error", title: "Failed to remove from favourites"}),
+        onError: (err) => libraryError(err, "Failed to remove from favourites."),
     });
 
     return {
