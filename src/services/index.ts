@@ -60,3 +60,7 @@ export {
     deleteNotification,
     sendPlatformNotification
 } from './notification.ts'
+
+export {ingestSitemap} from './sitemap'
+
+export {sendChatMessage} from './chat'
