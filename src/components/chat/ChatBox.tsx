@@ -8,9 +8,9 @@ import {
 } from "@chakra-ui/react";
 import {useState, useRef, useEffect} from "react";
 import {MdClose, MdSend} from "react-icons/md";
+import {toaster} from "@/components/ui";
 import type {AppError} from "@/model";
 import type {ChatMessage} from "@/model/chat";
-import {toaster} from "@/components/ui";
 import {sendChatMessage} from "@/services/chat";
 
 interface ChatBoxProps {
