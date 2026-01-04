@@ -51,3 +51,7 @@ export {
     updateCompletePurchase,
     updateCancelPurchase
 } from './purchase'
+
+export {ingestSitemap} from './sitemap'
+
+export {sendChatMessage} from './chat'
