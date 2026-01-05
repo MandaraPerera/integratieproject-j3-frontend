@@ -4,14 +4,17 @@ export type {
     CreateLobbyRequest,
     SendFriendRequestRequest,
     PlacePurchaseRequest,
-    UpdatePlayerProfileRequest
+    UpdatePlayerProfileRequest,
+    IngestSitemapRequest,
+    ChatRequest, ChatContext, ChatMessage
 } from './api/request'
 
 export type {
     GamePreviewResponse,
     ActiveLobbyResponse,
     GameSessionInProgressResponse,
-    PlayerStatsResponse
+    PlayerStatsResponse,
+    ChatResponse
 } from './api/response'
 
 export {Country, type CountryType, COUNTRY_OPTIONS} from './enum/country'
@@ -25,4 +28,3 @@ export type {Lobby, LobbyPlayer} from './lobby'
 export type {Player} from './player'
 export type {Purchase} from './purchase'
 export type {User} from './user'
-export type {ChatMessage, ChatContext, ChatRequest, ChatResponse} from './chat'

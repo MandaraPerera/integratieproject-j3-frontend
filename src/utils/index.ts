@@ -16,5 +16,6 @@ export {
     lobbyError,
     purchaseError,
     friendshipError,
-    libraryError
+    libraryError,
+    chatError
 } from './handleApiError'

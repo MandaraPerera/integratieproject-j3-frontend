@@ -113,3 +113,17 @@ export function libraryError(err: AppError, defaultMessage: string = "Failed to 
         toaster.create({type: "error", title: defaultMessage})
     }
 }
+
+export function chatError(err: AppError, defaultMessage: string = "Failed to interact with chat") {
+    if (err.kind === "api" && err.status === 409) {
+        switch (err.code) {
+            case "AI_SERVICE_COMMUNICATION_ERROR":
+                toaster.create({type: "error", title: "Error communicating with AI service"})
+                return
+            default:
+                toaster.create({type: "error", title: defaultMessage})
+        }
+    } else {
+        toaster.create({type: "error", title: defaultMessage})
+    }
+}
