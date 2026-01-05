@@ -1,5 +1,3 @@
-"use client"
-
 import {createToaster, Portal, Spinner, Stack, Toast, Toaster as ChakraToaster,} from "@chakra-ui/react"
 
 // eslint-disable-next-line react-refresh/only-export-components

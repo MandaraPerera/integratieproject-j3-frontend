@@ -1,6 +1,6 @@
 import {HStack, VStack} from "@chakra-ui/react";
 import {useContext, useEffect} from "react";
-import {PlatformNotificationForm} from "@/components/notification/PlatformNotificationForm.tsx";
+import {PlatformNotificationForm} from "@/components/notification";
 import {ProfileBanner, ProfileData, ProfileSkeleton, ProfileStats, ProfileUtil} from "@/components/profile";
 import {Error} from "@/components/util";
 import {AuthContext} from "@/context";

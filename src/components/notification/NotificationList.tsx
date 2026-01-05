@@ -41,9 +41,7 @@ export function NotificationList() {
                     notification={notification}
                     onRead={() => markAsRead.mutate(notification.id)}
                     onDelete={() => removeNotification.mutate(notification.id)}
-                    isUpdating={
-                        markAsRead.isPending || removeNotification.isPending
-                    }
+                    isUpdating={markAsRead.isPending || removeNotification.isPending}
                 />
             ))}
         </VStack>

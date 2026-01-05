@@ -45,3 +45,7 @@ export {
 export {
     useSitemap
 } from './useSitemap'
+
+export {
+    useChat
+} from './useChat'

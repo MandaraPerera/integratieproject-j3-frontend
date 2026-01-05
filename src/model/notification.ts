@@ -6,3 +6,9 @@ export type Notification = {
     read: boolean
     createdAt: string
 }
+
+export type NotificationSettings = {
+    turnNotificationInGame: boolean
+    friendRequestNotificationInGame: boolean
+    friendRequestNotificationEmail: boolean
+}

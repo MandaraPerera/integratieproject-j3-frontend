@@ -1,9 +1,7 @@
-// hooks/useNotifications.ts
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query"
 import {toaster} from "@/components/ui"
 import {notificationKeys} from "@/config"
-import type {AppError} from "@/model"
-import type {Notification} from "@/model/notification.ts"
+import type {AppError, Notification} from "@/model"
 import {deleteNotification, markNotificationAsRead, readMyNotifications, sendPlatformNotification} from "@/services"
 
 export function useNotifications(enabled: boolean) {

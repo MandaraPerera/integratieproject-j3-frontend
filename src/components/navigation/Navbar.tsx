@@ -2,7 +2,7 @@ import {Box, Center, Heading, HStack, IconButton, useBreakpointValue} from "@cha
 import {TbUsers} from "react-icons/tb";
 import {useNavigate} from "react-router-dom";
 import {ActiveLobbyIcon, ProfileIcon} from "@/components/navigation";
-import {NotificationDropdown} from "@/components/notification/NotificationDropDown.tsx";
+import {NotificationDropdown} from "@/components/notification";
 import {Tooltip} from "@/components/ui";
 
 export function Navbar() {

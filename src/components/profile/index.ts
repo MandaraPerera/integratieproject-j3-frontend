@@ -1,3 +1,4 @@
+export {NotificationSettingsDialog} from './NotificationSettingsDialog'
 export {ProfileBanner} from './ProfileBanner'
 export {ProfileData} from './ProfileData'
 export {ProfileEditDialog} from './ProfileEditDialog'

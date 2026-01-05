@@ -5,7 +5,7 @@ import {MdClose, MdSend} from "react-icons/md";
 import {TbTrash} from "react-icons/tb";
 import {useLocalStorage} from "usehooks-ts";
 import {AuthContext} from "@/context";
-import {useChat} from "@/hooks/useChat.ts";
+import {useChat} from "@/hooks";
 import type {ChatMessage} from "@/model";
 
 interface ChatBoxProps {
