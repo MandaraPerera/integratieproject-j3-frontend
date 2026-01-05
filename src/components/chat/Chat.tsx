@@ -2,8 +2,9 @@ import {Box, IconButton, Portal} from "@chakra-ui/react";
 import {useState} from "react";
 import {MdChat} from "react-icons/md";
 import {useLocation, useParams} from "react-router-dom";
+import {ChatBox} from "@/components/chat";
+import {config} from "@/config";
 import {useGame} from "@/hooks";
-import {ChatBox} from "./ChatBox";
 
 export function Chat() {
     const [isOpen, setIsOpen] = useState(false);
@@ -11,18 +12,15 @@ export function Chat() {
     const {gameId} = useParams<{ gameId?: string }>();
     const {data: game} = useGame(gameId);
 
-    const gameName = game?.name || null;
-    const pageUrl = location.pathname;
+    const baseUrl = config.baseUrl ?? "http://localhost:5173"
+    const pageUrl = new URL(location.pathname + location.search, baseUrl.replace(/\/+$/, "")).toString()
+    const gameName = game?.name || null
 
     return (
         <>
             {!isOpen && (
-                <Box
-                    position="fixed"
-                    bottom={{base: "24px", md: "32px"}}
-                    right={{base: "24px", md: "32px"}}
-                    zIndex={1000}
-                >
+                <Box position="fixed" zIndex={1000}
+                     bottom={{base: "24px", md: "32px"}} right={{base: "24px", md: "32px"}}>
                     <IconButton
                         aria-label="Open chat"
                         onClick={() => setIsOpen(true)}

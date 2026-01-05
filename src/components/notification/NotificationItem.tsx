@@ -1,5 +1,5 @@
-import {Button, HStack, Text, VStack, Box} from "@chakra-ui/react"
-import type {Notification} from "@/model/notification.ts"
+import {Box, Button, HStack, Text, VStack} from "@chakra-ui/react"
+import type {Notification} from "@/model"
 
 interface NotificationItemProps {
     notification: Notification
@@ -8,24 +8,10 @@ interface NotificationItemProps {
     isUpdating?: boolean
 }
 
-export function NotificationItem({
-                                     notification,
-                                     onRead,
-                                     onDelete,
-                                     isUpdating = false
-                                 }: NotificationItemProps) {
-
+export function NotificationItem({notification, onRead, onDelete, isUpdating = false}: NotificationItemProps) {
     return (
-        <HStack
-            w="100%"
-            align="start"
-            justify="space-between"
-            p={4}
-            rounded="md"
-            border="1px solid"
-            borderColor="border.profileCard"
-            bg={notification.read ? "transparent" : "bg.profileCard"}
-        >
+        <HStack w="100%" align="start" justify="space-between" p={4} rounded="md" border="1px solid"
+                borderColor="border.profileCard" bg={notification.read ? "transparent" : "bg.profileCard"}>
             <VStack align="start" gap={1} flex={1}>
                 <HStack>
                     <Text fontWeight="semibold">
@@ -48,26 +34,14 @@ export function NotificationItem({
 
             <VStack>
                 {!notification.read && (
-                    <Button
-                        size="sm"
-                        rounded="full"
-                        variant="surface"
-                        colorPalette="purple"
-                        onClick={onRead}
-                        disabled={isUpdating}
-                    >
+                    <Button size="sm" rounded="full" variant="surface"
+                            colorPalette="purple" onClick={onRead} disabled={isUpdating}>
                         Mark as read
                     </Button>
                 )}
 
-                <Button
-                    size="sm"
-                    rounded="full"
-                    colorPalette="red"
-                    variant="surface"
-                    onClick={onDelete}
-                    disabled={isUpdating}
-                >
+                <Button size="sm" rounded="full" colorPalette="red"
+                        variant="surface" onClick={onDelete} disabled={isUpdating}>
                     Delete
                 </Button>
             </VStack>

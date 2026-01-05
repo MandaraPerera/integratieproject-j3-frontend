@@ -1,4 +1,4 @@
-import type {ChatRequest, ChatResponse} from "@/model/chat";
+import type {ChatRequest, ChatResponse} from "@/model";
 import {api} from "@/services";
 
 const BASE_URL = '/chat'
@@ -7,4 +7,3 @@ export async function sendChatMessage(request: ChatRequest): Promise<ChatRespons
     const response = await api.post<ChatResponse>(BASE_URL, request)
     return response.data
 }
-

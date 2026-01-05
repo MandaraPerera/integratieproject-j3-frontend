@@ -1,15 +1,7 @@
+import type {IngestSitemapRequest} from "@/model";
 import {api} from "@/services/axios";
 
-export async function ingestSitemap(): Promise<void> {
-    const sitemapUrl = import.meta.env.VITE_BASE_URL 
-        ? `${import.meta.env.VITE_BASE_URL}/sitemap.xml`
-        : `${window.location.origin}/sitemap.xml`;
-    
-    const response = await api.post(
-        '/chat/ingest/sitemap',
-        {
-            sitemapUrl: sitemapUrl,
-        }
-    )
+export async function ingestSitemap(request: IngestSitemapRequest): Promise<void> {
+    const response = await api.post('/chat/ingest/sitemap', request)
     return response.data
 }

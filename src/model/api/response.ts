@@ -23,3 +23,8 @@ export type PlayerStatsResponse = {
     gamesWon: number
     gamesDrawn: number
 }
+
+export type ChatResponse = {
+    answer: string
+    error: string
+}

@@ -26,3 +26,9 @@
 
 - De folder `src/components/ui` en zijn bestanden worden aangeleverd door het component framework Chakra-UI. De naam van
   deze folder en files niet wijzigen.
+- queryKeys staan gecentraliseerd in `src/utils/queryKeys.ts`.
+- Environment variabelen staan in `src/config/runtime-config.ts` en `src/config/runtime.types.ts`.
+- Flow van data: api -> hook -> component.
+    - Api calls enkel via hooks.
+    - Components spreken enkel hooks aan.
+  

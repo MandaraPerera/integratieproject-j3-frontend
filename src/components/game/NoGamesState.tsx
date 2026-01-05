@@ -21,9 +21,9 @@ export function NoGamesState({filter}: NoGamesStateProps) {
     const description = () => {
         switch (filter) {
             case "favourites":
-                return "No favourite games"
+                return "Add games to your favourites to see them here!"
             case "purchased":
-                return "No purchased games"
+                return "Purchase your first game to see it here!"
             case "all":
             default:
                 return "There are no games ready to be played right now. Check back later!"

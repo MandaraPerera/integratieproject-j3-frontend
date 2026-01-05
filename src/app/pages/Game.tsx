@@ -1,5 +1,6 @@
-import {Box, HStack, VStack} from "@chakra-ui/react";
+import {Box, Center, HStack, IconButton, VStack} from "@chakra-ui/react";
 import {useContext, useEffect} from "react";
+import {TbArrowLeft} from "react-icons/tb";
 import {useNavigate, useParams} from "react-router-dom";
 import {ActiveLobbies, GameDetails} from "@/components/game";
 import {Error, Loading} from "@/components/util";
@@ -34,8 +35,13 @@ export function Game() {
     if (isError || !game) return <Error text="Failed to load game"/>
 
     return (
-        <VStack p={6} gap={4}>
-            <HStack w="100%" maxW="800px" gap={8} align="start" p={4}>
+        <Center p={6}>
+            <HStack w="100%" maxW="840px" gap={8} align="start" p={6} position="relative">
+                <IconButton variant="ghost" alignSelf="start" colorPalette="purple" rounded="full"
+                            onClick={() => navigate('/')}
+                            position="absolute" left="-25px">
+                    <TbArrowLeft style={{width: "25px", height: "auto"}}/>
+                </IconButton>
                 <VStack justify="start" h="100%" flex={1}>
                     <ActiveLobbies gameId={game.id}/>
                 </VStack>
@@ -43,6 +49,6 @@ export function Game() {
                     <GameDetails game={game} createLobby={handleCreateLobby} isPending={isPending}/>
                 </Box>
             </HStack>
-        </VStack>
+        </Center>
     )
 }

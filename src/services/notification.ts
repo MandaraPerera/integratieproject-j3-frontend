@@ -1,6 +1,5 @@
-// services/notifications.ts
-import { api } from "@/services"
-import type { Notification } from "../model/notification.ts"
+import type {Notification} from "@/model"
+import {api} from "@/services"
 
 const BASE_URL = "/notifications"
 
@@ -18,5 +17,5 @@ export async function deleteNotification(notificationId: string): Promise<void> 
 }
 
 export async function sendPlatformNotification(message: string): Promise<void> {
-    await api.post(`${BASE_URL}/platform`, { message })
+    await api.post(`${BASE_URL}/platform`, {message})
 }

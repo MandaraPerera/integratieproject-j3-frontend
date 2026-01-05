@@ -1,7 +1,6 @@
 import {Button, Text, VStack} from "@chakra-ui/react";
 import {useContext, useState} from "react";
-import {ProfileEditDialog} from "@/components/profile";
-import {NotificationSettingsDialog} from "@/components/profile/NotificationSettingDIalog.tsx";
+import {NotificationSettingsDialog, ProfileEditDialog} from "@/components/profile";
 import {AuthContext} from "@/context";
 import type {Player, RoleType} from "@/model";
 

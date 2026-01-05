@@ -1,6 +1,7 @@
 import Keycloak, {type KeycloakConfig} from "keycloak-js";
 import {type ReactNode, useEffect, useState} from "react";
 import {isExpired} from 'react-jwt'
+import {config} from "@/config";
 import type {RoleType, User} from "@/model";
 import {setAuthToken} from "@/services";
 import {AuthContext} from "./AuthContext";
@@ -10,9 +11,9 @@ interface AuthContextProviderProps {
 }
 
 const keycloakConfig: KeycloakConfig = {
-    url: import.meta.env.VITE_KC_URL,
-    realm: import.meta.env.VITE_KC_REALM,
-    clientId: import.meta.env.VITE_KC_CLIENT_ID,
+    url: config.kcUrl,
+    realm: config.kcRealm,
+    clientId: config.kcClientId,
 }
 
 const keycloak: Keycloak = new Keycloak(keycloakConfig)

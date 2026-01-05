@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>http://localhost:5173/</loc>
+        <title>Home - Game Catalog</title>
+        <description>Browse the full game catalog, view featured titles, search by name or category, and open a game’s details page.</description>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/profile</loc>
+        <title>Profile</title>
+        <description>View and manage your account details, preferences, and profile visibility, and review your activity and statistics.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/friends</loc>
+        <title>Friends</title>
+        <description>View your friends list, search and filter friends, and open friend profiles to see recent activity and shared games.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/friends/pending</loc>
+        <title>Friend Requests</title>
+        <description>Review incoming and outgoing friend requests, accept or decline requests, and track pending invitations.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/friends/add</loc>
+        <title>Add Friend</title>
+        <description>Find and add new friends by searching usernames or identifiers, and send friend requests to connect.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/game/:gameId</loc>
+        <title>Game Details</title>
+        <description>View details for a specific game, including description, rules overview, player limits, and options to start or join a session.</description>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/game-session/:sessionId</loc>
+        <title>Game Session</title>
+        <description>Play an active game session, view the current state and turn information, and interact with other players in real time.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+
+    <url>
+        <loc>http://localhost:5173/lobby/:lobbyId</loc>
+        <title>Lobby</title>
+        <description>Manage a game lobby: invite players, configure session settings, review participants, and launch the game when ready.</description>
+        <requiresAuth>true</requiresAuth>
+    </url>
+</urlset>

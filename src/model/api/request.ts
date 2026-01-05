@@ -15,3 +15,25 @@ export type UpdatePlayerProfileRequest = Partial<{
     country: string
     gender: string
 }>
+
+export type IngestSitemapRequest = {
+    sitemapUrl: string
+}
+
+export type ChatRequest = {
+    question: string
+    playerId: string | null
+    context: ChatContext
+    history: ChatMessage[]
+}
+
+export type ChatContext = {
+    teamId: string
+    gameName: string | null
+    pageUrl: string
+}
+
+export type ChatMessage = {
+    role: "user" | "assistant"
+    content: string
+}

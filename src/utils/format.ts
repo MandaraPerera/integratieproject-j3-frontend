@@ -1,5 +1,5 @@
+import type {GenderType} from "@/model";
 import {type CountryType, type Game, type Purchase} from "@/model";
-import type {GenderType} from "@/model/enum/gender.ts";
 
 export function formatTime(instant: string, now: number) {
     const date = new Date(instant)
